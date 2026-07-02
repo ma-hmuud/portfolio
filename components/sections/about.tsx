@@ -65,7 +65,6 @@ const skillCategories = [
     name: "Databases & ORM",
     skills: [
       "PostgreSQL",
-      "MySQL",
       "SQL Server",
       "Drizzle ORM",
       "Prisma",
@@ -75,7 +74,7 @@ const skillCategories = [
   },
   {
     name: "Auth & Cloud",
-    skills: ["OAuth2 (Clerk, BetterAuth)", "AWS S3", "UploadThing"],
+    skills: ["OAuth2 (BetterAuth)", "AWS S3", "JWT"],
   },
   {
     name: "DevOps & Messaging",
