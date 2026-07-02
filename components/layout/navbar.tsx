@@ -29,17 +29,16 @@ export function Navbar() {
             <NavigationMenu>
               <NavigationMenuList>
                 <NavigationMenuItem>
-                  <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-                    <Link href="/#about">
-                      About
-                    </Link>
+                  <NavigationMenuLink
+                    asChild
+                    className={navigationMenuTriggerStyle()}
+                  >
+                    <Link href="/#about">About</Link>
                   </NavigationMenuLink>
                 </NavigationMenuItem>
-                
+
                 <NavigationMenuItem>
-                  <NavigationMenuTrigger className="bg-transparent hover:bg-transparent data-[state=open]:bg-transparent">
-                    Work
-                  </NavigationMenuTrigger>
+                  <NavigationMenuTrigger>Work</NavigationMenuTrigger>
                   <NavigationMenuContent>
                     <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
                       {projects.map((project) => (
@@ -49,7 +48,9 @@ export function Navbar() {
                               href={`/projects/${project.slug}`}
                               className="block select-none space-y-1 rounded-none p-4 leading-none no-underline outline-none transition-all duration-200 ease-out hover:bg-muted/50 hover:pl-5 focus:bg-muted/50"
                             >
-                              <div className="text-sm font-bold leading-none mb-2 text-foreground/90 group-hover:text-accent">{project.title}</div>
+                              <div className="text-sm font-bold leading-none mb-2 text-foreground/90 group-hover:text-accent">
+                                {project.title}
+                              </div>
                               <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground font-normal">
                                 {project.description}
                               </p>
@@ -62,10 +63,11 @@ export function Navbar() {
                 </NavigationMenuItem>
 
                 <NavigationMenuItem>
-                  <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-                    <Link href="/#contact">
-                      Contact
-                    </Link>
+                  <NavigationMenuLink
+                    asChild
+                    className={navigationMenuTriggerStyle()}
+                  >
+                    <Link href="/#contact">Contact</Link>
                   </NavigationMenuLink>
                 </NavigationMenuItem>
               </NavigationMenuList>
