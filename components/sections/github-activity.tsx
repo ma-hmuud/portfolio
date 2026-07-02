@@ -1,10 +1,4 @@
-import { format } from "date-fns";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { GithubCalendar } from "./github-calendar";
 
 const USER_CONTRIBUTION_QUERY = `
   query($userName:String!) {
@@ -54,17 +48,6 @@ async function getContributions(userName: string) {
 
 export async function GithubActivity() {
   const data = await getContributions("ma-hmuud");
-  const monthsSet = new Set<string>();
-
-  function getHeatColor(contributionCount: number) {
-    if (contributionCount === 0) return "var(--heat-0)";
-    if (contributionCount > 25) return "var(--heat-4)";
-    if (contributionCount > 15) return "var(--heat-3)";
-    if (contributionCount > 7) return "var(--heat-2)";
-    if (contributionCount > 0) return "var(--heat-1)";
-    return `var(--heat-${contributionCount})`;
-  }
-
   return (
     <section id="github" className="py-24 relative bg-background">
       <div className="max-w-7xl mx-auto px-6">
@@ -99,109 +82,7 @@ export async function GithubActivity() {
               </p>
             </div>
           ) : (
-            <div className="flex w-full max-w-5xl flex-col gap-3 justify-center overflow-x-auto">
-              <TooltipProvider delayDuration={0}>
-                <div className="flex gap-1">
-                  {data.contributionsCollection.contributionCalendar.weeks.map(
-                    (week: {
-                      firstDay: string;
-                      contributionDays: {
-                        date: string;
-                        contributionCount: number;
-                      }[];
-                    }) => {
-                      const month = format(new Date(week.firstDay), "MMM");
-
-                      function renderMonth() {
-                        if (monthsSet.has(month)) {
-                          return <p className="mb-1 h-4 text-xs opacity-0" />;
-                        }
-                        monthsSet.add(month);
-                        return (
-                          <p className="mb-1 h-4 text-xs text-muted-foreground">
-                            {month}
-                          </p>
-                        );
-                      }
-
-                      return (
-                        <div
-                          key={new Date(week.firstDay).getTime()}
-                          className="flex w-3 flex-col gap-1"
-                        >
-                          {renderMonth()}
-
-                          {week.contributionDays.map(
-                            (day: {
-                              date: string;
-                              contributionCount: number;
-                            }) => (
-                              <Tooltip
-                                key={`${day.contributionCount}-${new Date(day.date).getTime()}`}
-                              >
-                                <TooltipTrigger asChild>
-                                  <div
-                                    className="hover:scale-150 hover:z-10 transition-transform cursor-pointer"
-                                    style={{
-                                      backgroundColor: getHeatColor(
-                                        day.contributionCount,
-                                      ),
-                                      width: "12px",
-                                      height: "12px",
-                                      borderRadius: "0px",
-                                    }}
-                                  />
-                                </TooltipTrigger>
-                                <TooltipContent className="rounded-none border-border">
-                                  <p>
-                                    <span className="font-bold text-accent-foreground">
-                                      {day.contributionCount}
-                                    </span>{" "}
-                                    contributions on{" "}
-                                    <span className="text-muted-primary">
-                                      {format(
-                                        new Date(day.date),
-                                        "MMM d, yyyy",
-                                      )}
-                                    </span>
-                                  </p>
-                                </TooltipContent>
-                              </Tooltip>
-                            ),
-                          )}
-                        </div>
-                      );
-                    },
-                  )}
-                </div>
-              </TooltipProvider>
-
-              <div className="flex w-full flex-col items-center justify-between gap-4 sm:flex-row mt-4">
-                <p className="text-muted-foreground text-sm font-medium">
-                  {
-                    data.contributionsCollection.contributionCalendar
-                      .totalContributions
-                  }{" "}
-                  contributions in the last year
-                </p>
-
-                <div className="flex items-center gap-2">
-                  <p className="text-muted-foreground text-xs uppercase tracking-wider">
-                    Less
-                  </p>
-                  {Array.from({ length: 5 }).map((_, index) => (
-                    <div
-                      key={index}
-                      className="w-3 h-3 rounded-none"
-                      style={{ backgroundColor: `var(--heat-${index})` }}
-                    />
-                  ))}
-                  <p className="text-muted-foreground text-xs uppercase tracking-wider">
-                    More
-                  </p>
-                </div>
-              </div>
-            </div>
+            <GithubCalendar calendar={data.contributionsCollection.contributionCalendar} />
           )}
         </div>
       </div>
