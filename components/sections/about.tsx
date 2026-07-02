@@ -79,18 +79,18 @@ export function About() {
             <h2 className="text-2xl md:text-3xl font-medium tracking-tight mb-8 text-muted-foreground">
               Passionate about{" "}
               <span className="bg-linear-to-r from-accent to-blue-500 bg-clip-text text-transparent font-bold">
-                Solving Problems.
+                Building new things.
               </span>
             </h2>
 
             <div className="space-y-5 text-lg text-muted-foreground leading-relaxed">
               <p>
                 Results-driven Junior Full Stack Developer with 1+ year of
-                experience in building scalable web applications. Proficient in
-                Next.js, Node.js, and TypeScript.
+                experience in building scalable and modern web applications.
+                Proficient in Next.js, Node.js, and TypeScript.
               </p>
               <p>
-                Currently completing my Bachelor of Data Science (CGPA: 3.6) at
+                Currently completing my Bachelor of Data Science (CGPA: 3.61) at
                 Alexandria University.
               </p>
 

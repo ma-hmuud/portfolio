@@ -5,67 +5,8 @@ import Image from "next/image";
 import { ArrowUpRight, Github, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-const projects = [
-  {
-    title: "Graphora",
-    description: "Architected a full-stack graph visualization monorepo.",
-    bullets: [
-      "Engineered background workers (NetworkX, NumPy) orchestrated via BullMQ.",
-      "Built a scalable PostgreSQL backend with Prisma ORM and AWS S3.",
-      "Utilized Next.js, NestJS (GraphQL), and Python computation workers.",
-    ],
-    github: "https://github.com/ma-hmuud/graphora",
-    live: "https://graphora-visualizer.vercel.app",
-    image: "/projects/graphora.png",
-    year: "2026",
-    featured: true,
-  },
-  {
-    title: "Swift Shift",
-    description:
-      "Employee scheduling platform facilitating role-based workflows and shift requests.",
-    bullets: [
-      "Built end-to-end type-safe APIs using tRPC and TanStack Query.",
-      "Integrated Next.js with PostgreSQL via Drizzle ORM.",
-      "Created dynamic calendar interfaces utilizing FullCalendar and Radix UI.",
-    ],
-    github: "https://github.com/ma-hmuud/swiftshift-scheduler",
-    live: "https://swiftshift-scheduler.vercel.app/",
-    image: "/projects/swiftshift.png",
-    year: "2026",
-    featured: true,
-  },
-  {
-    title: "MA Drive",
-    description:
-      "Full-stack Google Drive clone with user authentication and hierarchical folders.",
-    bullets: [
-      "Implemented secure authentication using Clerk OAuth2.",
-      "Executed database operations with Drizzle ORM.",
-      "Deployed to Netlify with an automated CI/CD pipeline achieving 99% uptime.",
-    ],
-    github: "https://github.com/ma-hmuud/google-drive-tutorial/",
-    live: "https://ma-drive-tutorial.netlify.app/",
-    image: "/projects/ma-drive.webp",
-    year: "2026",
-    featured: true,
-  },
-  {
-    title: "Shafei Vehicle Management",
-    description:
-      "Enterprise vehicle management system with real-time tracking, automated notifications, and comprehensive reporting dashboards.",
-    bullets: [
-      "Architected RESTful APIs with Express.js, PostgreSQL, Redis, and Drizzle ORM.",
-      "Integrated AWS S3 for file storage and SendGrid for transactional emails.",
-      "Collaborated on Next.js frontend, improving page load time by 40%.",
-    ],
-    github: "#",
-    live: "https://shafei.vercel.app/",
-    image: "/projects/shafei.webp",
-    year: "2025",
-    featured: false,
-  },
-];
+import Link from "next/link";
+import { projects } from "@/lib/projects";
 
 export function Projects() {
   return (
@@ -134,17 +75,26 @@ export function Projects() {
                   </ul>
 
                   <div className="flex flex-wrap gap-4 mt-auto pt-4 border-t border-border/50">
+                    <Button
+                      asChild
+                      className="rounded-none px-6 shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5"
+                    >
+                      <Link href={`/projects/${project.slug}`}>
+                        Read Case Study <ArrowUpRight className="ml-2 h-4 w-4" />
+                      </Link>
+                    </Button>
                     {project.live !== "#" && (
                       <Button
                         asChild
-                        className="rounded-none-none px-6 shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5"
+                        variant="outline"
+                        className="rounded-none px-6 border-border hover:bg-muted transition-all hover:-translate-y-0.5"
                       >
                         <a
                           href={project.live}
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          Visit Site <ArrowUpRight className="ml-2 h-4 w-4" />
+                          Visit Site
                         </a>
                       </Button>
                     )}
@@ -152,7 +102,7 @@ export function Projects() {
                       <Button
                         asChild
                         variant="outline"
-                        className="rounded-none-none px-6 bg-transparent border-border hover:bg-muted transition-all hover:-translate-y-0.5"
+                        className="rounded-none px-6 bg-transparent border-border hover:bg-muted transition-all hover:-translate-y-0.5"
                       >
                         <a
                           href={project.github}
