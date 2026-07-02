@@ -3,16 +3,17 @@
 import { motion } from "motion/react";
 import { Briefcase, Code2, GraduationCap, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 
 const experience = [
   {
-    role: "Software Developer (Freelance project)",
+    role: "Software Developer",
     company: "Shafei Vehicle Management App",
     period: "Apr 2025 – Aug 2025",
     type: "Freelance",
     description:
       "Architected RESTful APIs with Express.js 5, PostgreSQL, Redis, and Drizzle ORM. Designed 10+ schemas and integrated AWS S3/SendGrid/Wasender. Collaborated on Next.js 15 frontend, improving load time by 40%.",
-  }
+  },
 ];
 
 const education = [
@@ -26,8 +27,9 @@ const education = [
     degree: ".NET Web Trainee",
     institution: "Digital Egypt Pioneers Initiative",
     period: "Apr 2024 – Oct 2024",
-    details: "Intensive full-stack training covering ASP.NET Core MVC, Web API, Entity Framework Core, and SQL Server; co-led a team of 3 to build and ship an educational platform.",
-  }
+    details:
+      "Intensive full-stack training covering ASP.NET Core MVC, Web API, Entity Framework Core, and SQL Server; co-led a team of 3 to build and ship an educational platform.",
+  },
 ];
 
 const volunteer = {
@@ -49,11 +51,27 @@ const skillCategories = [
   },
   {
     name: "Backend Development",
-    skills: ["Node.js", "Express.js", "Nest.js", "ASP.NET Core MVC", "ASP.NET Web API", "RESTful APIs", "GraphQL"],
+    skills: [
+      "Node.js",
+      "Express.js",
+      "Nest.js",
+      "ASP.NET Core MVC",
+      "ASP.NET Web API",
+      "RESTful APIs",
+      "GraphQL",
+    ],
   },
   {
     name: "Databases & ORM",
-    skills: ["PostgreSQL", "MySQL", "SQL Server", "Drizzle ORM", "Prisma", "Entity Framework Core", "Redis"],
+    skills: [
+      "PostgreSQL",
+      "MySQL",
+      "SQL Server",
+      "Drizzle ORM",
+      "Prisma",
+      "Entity Framework Core",
+      "Redis",
+    ],
   },
   {
     name: "Auth & Cloud",
@@ -65,8 +83,16 @@ const skillCategories = [
   },
   {
     name: "Development Practices",
-    skills: ["OOP", "SOLID Principles", "Design Patterns", "Clean Architecture", "Zod Validation", "Agile", "Unit testing"],
-  }
+    skills: [
+      "OOP",
+      "SOLID Principles",
+      "Design Patterns",
+      "Clean Architecture",
+      "Zod Validation",
+      "Agile",
+      "Unit testing",
+    ],
+  },
 ];
 
 export function About() {
@@ -165,9 +191,12 @@ export function About() {
                           {exp.company}
                         </p>
                       </div>
-                      <span className="text-xs font-medium px-2.5 py-1 bg-foreground/5 text-foreground rounded-none border border-border/50">
+                      <Badge
+                        variant="secondary"
+                        className="px-2.5 py-1 bg-foreground/5 rounded-none border border-border/50"
+                      >
                         {exp.type}
-                      </span>
+                      </Badge>
                     </div>
                     <div className="text-sm text-muted-foreground mb-4 font-medium">
                       {exp.period}
@@ -195,7 +224,10 @@ export function About() {
 
               <div className="space-y-6">
                 {education.map((edu, i) => (
-                  <div key={i} className="glass-panel p-8 rounded-none hover:bg-muted/30 transition-colors">
+                  <div
+                    key={i}
+                    className="glass-panel p-8 rounded-none hover:bg-muted/30 transition-colors"
+                  >
                     <h4 className="text-xl font-bold mb-1">{edu.degree}</h4>
                     <p className="text-accent text-sm font-medium mb-4">
                       {edu.institution}
@@ -234,12 +266,13 @@ export function About() {
                     </h4>
                     <div className="flex flex-wrap gap-2.5">
                       {category.skills.map((skill) => (
-                        <span
+                        <Badge
                           key={skill}
-                          className="text-sm font-medium bg-background px-3 py-1.5 rounded-none border border-border/50 hover:border-accent/50 hover:text-accent transition-colors cursor-default shadow-sm"
+                          variant="outline"
+                          className="text-sm bg-background px-3 py-1.5 hover:border-accent/50 hover:text-accent transition-colors cursor-default shadow-sm"
                         >
                           {skill}
-                        </span>
+                        </Badge>
                       ))}
                     </div>
                   </div>

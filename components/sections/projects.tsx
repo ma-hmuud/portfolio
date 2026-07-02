@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import Image from "next/image";
 import { ArrowUpRight, Github, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 
 import Link from "next/link";
 import { projects } from "@/lib/projects";
@@ -43,14 +44,14 @@ export function Projects() {
                 {/* Content Side */}
                 <div className="flex-1 p-8 md:p-12 flex flex-col justify-center order-2 lg:order-1">
                   <div className="flex flex-wrap items-center gap-3 mb-6">
-                    <span className="text-sm font-medium px-3 py-1 bg-muted rounded-none-none">
+                    <Badge variant="secondary" className="px-3 py-1 font-mono rounded-none">
                       {project.year}
-                    </span>
+                    </Badge>
                     {project.featured && (
-                      <span className="flex items-center text-sm font-medium px-3 py-1 bg-accent/10 text-accent rounded-none-none border border-accent/20">
+                      <Badge variant="outline" className="px-3 py-1 bg-accent/10 text-accent border-accent/20 rounded-none">
                         <Star className="w-3.5 h-3.5 mr-1.5 fill-current" />
                         Featured
-                      </span>
+                      </Badge>
                     )}
                   </div>
 

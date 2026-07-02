@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
 
 type Project = {
   slug: string;
@@ -53,9 +55,9 @@ export function ProjectClient({ project }: { project: Project }) {
                   transition={{ duration: 0.6 }}
                   className="flex items-center gap-4 mb-6"
                 >
-                  <span className="text-sm font-mono px-3 py-1 bg-muted border border-border text-muted-foreground">
+                  <Badge variant="secondary" className="px-3 py-1 font-mono text-muted-foreground border-border">
                     {project.year}
-                  </span>
+                  </Badge>
                   <span className="text-sm font-bold tracking-widest uppercase text-accent">
                     Case Study
                   </span>
@@ -152,10 +154,8 @@ export function ProjectClient({ project }: { project: Project }) {
                 <>
                   <section>
                     <div className="flex items-center gap-4 mb-8">
-                      <div className="h-px flex-1 bg-border/50"></div>
-                      <h2 className="text-sm font-bold uppercase tracking-[0.3em] text-accent">
-                        01 / The Challenge
-                      </h2>
+                      <Separator className="flex-1 bg-border/50" />
+                      <h2 className="text-sm font-bold uppercase tracking-[0.3em] text-accent">01 / The Challenge</h2>
                     </div>
                     <p className="text-2xl md:text-3xl font-medium leading-relaxed text-foreground/90">
                       {project.caseStudy.challenge}
@@ -164,10 +164,8 @@ export function ProjectClient({ project }: { project: Project }) {
 
                   <section>
                     <div className="flex items-center gap-4 mb-8">
-                      <div className="h-px flex-1 bg-border/50"></div>
-                      <h2 className="text-sm font-bold uppercase tracking-[0.3em] text-accent">
-                        02 / The Solution
-                      </h2>
+                      <Separator className="flex-1 bg-border/50" />
+                      <h2 className="text-sm font-bold uppercase tracking-[0.3em] text-accent">02 / The Solution</h2>
                     </div>
                     <p className="text-lg md:text-xl leading-relaxed text-muted-foreground">
                       {project.caseStudy.solution}
@@ -182,7 +180,7 @@ export function ProjectClient({ project }: { project: Project }) {
 
               <section>
                 <div className="flex items-center gap-4 mb-8">
-                  <div className="h-px flex-1 bg-border/50"></div>
+                  <Separator className="flex-1 bg-border/50" />
                   <h2 className="text-sm font-bold uppercase tracking-[0.3em] text-accent">
                     {project.caseStudy ? "03" : "01"} / Core Features
                   </h2>
@@ -246,17 +244,12 @@ export function ProjectClient({ project }: { project: Project }) {
                 )}
 
                 <div className="bg-muted/30 border border-border p-6 flex flex-col justify-between group hover:bg-muted/50 transition-colors">
-                  <span className="font-mono text-xs text-muted-foreground block mb-4">
-                    STACK
-                  </span>
+                  <span className="font-mono text-xs text-muted-foreground block mb-4">STACK</span>
                   <div className="flex flex-wrap gap-2">
                     {project.stack?.map((tech) => (
-                      <span
-                        key={tech}
-                        className="text-sm font-medium px-2.5 py-1 bg-background border border-border text-foreground"
-                      >
+                      <Badge key={tech} variant="outline" className="px-2.5 py-1 bg-background border-border">
                         {tech}
-                      </span>
+                      </Badge>
                     ))}
                   </div>
                 </div>
