@@ -6,55 +6,67 @@ import { Button } from "@/components/ui/button";
 
 const experience = [
   {
-    role: "Software Developer (Freelance)",
-    company: "Shafei Vehicle Management",
+    role: "Software Developer (Freelance project)",
+    company: "Shafei Vehicle Management App",
     period: "Apr 2025 – Aug 2025",
     type: "Freelance",
     description:
-      "Architected RESTful APIs with Express.js, PostgreSQL, Redis, and Drizzle ORM handling 500+ daily requests. Designed 10+ schemas and integrated AWS S3/SendGrid. Collaborated on Next.js frontend, improving load time by 40%.",
-  },
-  {
-    role: ".NET Web Trainee",
-    company: "Digital Egypt Pioneers Initiative",
-    period: "Apr 2024 – Oct 2024",
-    type: "Training",
-    description:
-      "Developed ASP.NET Core full-stack apps. Co-led a 3-person team building an educational platform for 200+ users. Optimized SQL Server queries, reducing load times by 30%.",
-  },
+      "Architected RESTful APIs with Express.js 5, PostgreSQL, Redis, and Drizzle ORM. Designed 10+ schemas and integrated AWS S3/SendGrid/Wasender. Collaborated on Next.js 15 frontend, improving load time by 40%.",
+  }
 ];
 
-const education = {
-  degree: "Bachelor of Data Science",
-  institution: "Alexandria University",
-  period: "Oct 2022 – Jul 2026",
-  details: "Faculty of Computer and Data Science • CGPA: 3.6/4.0",
-};
+const education = [
+  {
+    degree: "Bachelor of Data Science",
+    institution: "Alexandria University",
+    period: "Oct 2022 – Jul 2026",
+    details: "Faculty of Computer and Data Science • CGPA: 3.6/4.0",
+  },
+  {
+    degree: ".NET Web Trainee",
+    institution: "Digital Egypt Pioneers Initiative",
+    period: "Apr 2024 – Oct 2024",
+    details: "Intensive full-stack training covering ASP.NET Core MVC, Web API, Entity Framework Core, and SQL Server; co-led a team of 3 to build and ship an educational platform.",
+  }
+];
 
 const volunteer = {
   role: "Instructor & Content Writer",
   organization: "HackerRank Campus Club",
   period: "Feb 2024 – Dec 2025",
   description:
-    "Mentored 50+ students in Java and problem-solving. Authored 5+ Java OOP workshops.",
+    "Mentored 50+ students in Java and problem-solving, and authored 5+ Java OOP workshops.",
 };
 
 const skillCategories = [
+  {
+    name: "Programming Languages",
+    skills: ["TypeScript", "JavaScript", "C#", "SQL", "Python", "Java"],
+  },
   {
     name: "Frontend",
     skills: ["React", "Next.js", "TanStack Query", "Tailwind CSS", "shadcn/ui"],
   },
   {
-    name: "Backend",
-    skills: ["Node.js", "NestJS", "Express.js", "ASP.NET Core", "GraphQL"],
+    name: "Backend Development",
+    skills: ["Node.js", "Express.js", "Nest.js", "ASP.NET Core MVC", "ASP.NET Web API", "RESTful APIs", "GraphQL"],
   },
   {
-    name: "Database & ORM",
-    skills: ["PostgreSQL", "SQL Server", "Redis", "Drizzle ORM", "Prisma"],
+    name: "Databases & ORM",
+    skills: ["PostgreSQL", "MySQL", "SQL Server", "Drizzle ORM", "Prisma", "Entity Framework Core", "Redis"],
   },
   {
-    name: "Languages & Tools",
-    skills: ["TypeScript", "Python", "C#", "Git", "Docker", "AWS S3", "Vercel"],
+    name: "Auth & Cloud",
+    skills: ["OAuth2 (Clerk, BetterAuth)", "AWS S3", "UploadThing"],
   },
+  {
+    name: "DevOps & Messaging",
+    skills: ["Git", "GitHub Actions", "Vercel", "Docker", "BullMQ"],
+  },
+  {
+    name: "Development Practices",
+    skills: ["OOP", "SOLID Principles", "Design Patterns", "Clean Architecture", "Zod Validation", "Agile", "Unit testing"],
+  }
 ];
 
 export function About() {
@@ -85,13 +97,15 @@ export function About() {
 
             <div className="space-y-5 text-lg text-muted-foreground leading-relaxed">
               <p>
-                Results-driven Junior Full Stack Developer with 1+ year of
-                experience in building scalable and modern web applications.
-                Proficient in Next.js, Node.js, and TypeScript.
+                Results-driven Junior Full Stack Developer with hands-on
+                experience building scalable web applications using the
+                Next.js/React ecosystem and Node.js. Proven ability to architect
+                complex systems, optimize database performance, and collaborate
+                effectively in agile environments.
               </p>
               <p>
-                Currently completing my Bachelor of Data Science (CGPA: 3.61) at
-                Alexandria University.
+                Recently graduated with a Bachelor Degree in Data Science with a
+                CGPA of 3.6/4.0 from Alexandria University.
               </p>
 
               <div className="mt-8">
@@ -179,19 +193,23 @@ export function About() {
                 <h3 className="text-2xl font-bold">Education</h3>
               </div>
 
-              <div className="glass-panel p-8 rounded-none">
-                <h4 className="text-xl font-bold mb-1">{education.degree}</h4>
-                <p className="text-accent text-sm font-medium mb-4">
-                  {education.institution}
-                </p>
-                <div className="flex flex-col sm:flex-row sm:items-center gap-3 text-sm">
-                  <span className="bg-background px-3 py-1.5 rounded-none border border-border/50 font-medium">
-                    {education.details}
-                  </span>
-                  <span className="text-muted-foreground font-medium">
-                    {education.period}
-                  </span>
-                </div>
+              <div className="space-y-6">
+                {education.map((edu, i) => (
+                  <div key={i} className="glass-panel p-8 rounded-none hover:bg-muted/30 transition-colors">
+                    <h4 className="text-xl font-bold mb-1">{edu.degree}</h4>
+                    <p className="text-accent text-sm font-medium mb-4">
+                      {edu.institution}
+                    </p>
+                    <div className="flex flex-col gap-3 text-sm">
+                      <span className="bg-background px-3 py-2 rounded-none border border-border/50 font-medium leading-relaxed">
+                        {edu.details}
+                      </span>
+                      <span className="text-muted-foreground font-medium">
+                        {edu.period}
+                      </span>
+                    </div>
+                  </div>
+                ))}
               </div>
             </motion.div>
 
