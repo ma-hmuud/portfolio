@@ -2,7 +2,14 @@
 
 import { motion } from "motion/react";
 import Image from "next/image";
-import { Briefcase, Code2, GraduationCap, Download } from "lucide-react";
+import {
+  Briefcase,
+  Code2,
+  GraduationCap,
+  Download,
+  Github,
+  Linkedin,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
@@ -146,7 +153,7 @@ export function About() {
                 CGPA of 3.6/4.0 from Alexandria University.
               </p>
 
-              <div className="mt-8">
+              <div className="mt-8 flex md:flex-row flex-col gap-4">
                 <Button
                   asChild
                   variant="outline"
@@ -156,6 +163,31 @@ export function About() {
                   <a href="/Mahmoud_Ahmed_Resume.pdf" download>
                     <Download className="mr-2 h-5 w-5" />
                     Download Resume
+                  </a>
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  size="lg"
+                  className="w-full sm:w-auto rounded-none h-14 px-8 text-base border-border/50 hover:bg-muted/50 hover:text-primary transition-all hover:-translate-y-1"
+                >
+                  <a href="https://github.com/ma-hmuud" target="_blank">
+                    <Github className="mr-2 h-5 w-5" />
+                    GitHub
+                  </a>
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  size="lg"
+                  className="w-full sm:w-auto rounded-none h-14 px-8 text-base border-border/50 hover:bg-muted/50 hover:text-primary transition-all hover:-translate-y-1"
+                >
+                  <a
+                    href="https://www.linkedin.com/in/ma-hmuud"
+                    target="_blank"
+                  >
+                    <Linkedin className="mr-2 h-5 w-5" />
+                    LinkedIn
                   </a>
                 </Button>
               </div>
