@@ -98,6 +98,17 @@ export function Terminal() {
             <div>
               <span className="text-[#ebbcba]">•</span>{" "}
               <a
+                href="https://skillflow-web-nu.vercel.app/"
+                target="_blank"
+                className="text-[#9ccfd8] hover:underline font-bold"
+              >
+                SkillFlow
+              </a>{" "}
+              - AI-powered learning platform
+            </div>
+            <div>
+              <span className="text-[#ebbcba]">•</span>{" "}
+              <a
                 href="https://graphora-visualizer.vercel.app"
                 target="_blank"
                 className="text-[#9ccfd8] hover:underline font-bold"
@@ -120,13 +131,13 @@ export function Terminal() {
             <div>
               <span className="text-[#ebbcba]">•</span>{" "}
               <a
-                href="https://ma-drive-tutorial.netlify.app/"
+                href="https://shafei.vercel.app/"
                 target="_blank"
                 className="text-[#9ccfd8] hover:underline font-bold"
               >
-                MA Drive
+                Shafei Vehicle Management
               </a>{" "}
-              - Google Drive clone
+              - Enterprise vehicle management system
             </div>
           </div>
         );
