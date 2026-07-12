@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import Image from "next/image";
 import { Briefcase, Code2, GraduationCap, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -106,6 +107,18 @@ export function About() {
             viewport={{ once: true }}
             className="lg:col-span-5 lg:sticky lg:top-32"
           >
+            <div className="mb-8 relative w-48 h-48 md:w-64 md:h-64 group">
+              <div className="absolute inset-0 bg-accent/10 translate-x-3 translate-y-3 border border-accent/20 transition-transform duration-500 group-hover:translate-x-4 group-hover:translate-y-4"></div>
+              <Image
+                src="/profile.webp"
+                alt="Mahmoud Ahmed"
+                fill
+                className="object-cover border border-border transition-all duration-500 relative z-10"
+                priority
+                sizes="(max-width: 768px) 192px, 256px"
+              />
+            </div>
+
             <div className="inline-flex items-center rounded-none border border-border/50 bg-background/50 px-3 py-1.5 text-sm font-medium text-muted-foreground mb-6">
               Hi, I&#39;m
             </div>
