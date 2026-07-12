@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { TerminalModal } from "@/components/ui/terminal-modal";
 import { projects } from "@/lib/projects";
 import {
   NavigationMenu,
@@ -74,7 +75,10 @@ export function Navbar() {
             </NavigationMenu>
           </div>
           <div className="w-px h-6 bg-border hidden md:block" />
-          <ThemeToggle />
+          <div className="flex items-center gap-2">
+            <TerminalModal />
+            <ThemeToggle />
+          </div>
         </div>
       </div>
     </nav>

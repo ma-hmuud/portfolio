@@ -12,13 +12,6 @@ export default function Home() {
       <Navbar />
       <main>
         <About />
-        
-        <section className="py-12 bg-background">
-          <div className="max-w-4xl mx-auto px-6">
-            <Terminal />
-          </div>
-        </section>
-
         <Projects />
         <GithubActivity />
         <Contact />
