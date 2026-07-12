@@ -165,10 +165,10 @@ export function Terminal() {
       case "contact":
         output = (
           <a
-            href="mailto:mahmoud.ahmed.25.9.24@gmail.com"
+            href="mailto:mahmuud.ahmed.cs@gmail.com"
             className="text-[#9ccfd8] hover:underline font-bold"
           >
-            mahmoud.ahmed.25.9.24@gmail.com
+            mahmuud.ahmed.cs@gmail.com
           </a>
         );
         break;

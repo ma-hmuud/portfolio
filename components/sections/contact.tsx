@@ -36,7 +36,7 @@ export function Contact() {
             size="lg"
             className="rounded-none-none h-14 px-8 text-base shadow-lg shadow-accent/20 hover:shadow-accent/40 transition-all hover:-translate-y-1"
           >
-            <a href="mailto:mahmoud.ahmed.25.9.24@gmail.com">
+            <a href="mailto:mahmuud.ahmed.cs@gmail.com">
               Get In Touch
               <ArrowUpRight className="ml-2 h-5 w-5" />
             </a>

@@ -24,7 +24,7 @@ export function Footer() {
             <Linkedin size={20} />
           </a>
           <a
-            href="mailto:mahmoud.ahmed.25.9.24@gmail.com"
+            href="mailto:mahmuud.ahmed.cs@gmail.com"
             className="p-3 bg-muted rounded-none-none text-muted-foreground hover:text-foreground hover:bg-muted/80 transition-colors"
           >
             <Mail size={20} />
