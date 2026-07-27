@@ -19,7 +19,7 @@ export function Navbar() {
     <nav className="fixed top-0 w-full z-40 bg-background/70 backdrop-blur-xl border-b border-border/50 shadow-sm">
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
         <Link
-          href="#home"
+          href="/"
           className="font-bold text-xl tracking-tighter hover:text-accent transition-colors"
         >
           MAHMOUD<span className="text-accent">.</span>
@@ -41,7 +41,7 @@ export function Navbar() {
                 <NavigationMenuItem>
                   <NavigationMenuTrigger>Work</NavigationMenuTrigger>
                   <NavigationMenuContent>
-                    <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
+                    <ul className="grid w-100 gap-3 p-4 md:w-125 md:grid-cols-2 lg:w-150">
                       {projects.map((project) => (
                         <li key={project.slug}>
                           <NavigationMenuLink asChild>
