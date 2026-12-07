@@ -28,7 +28,7 @@ export function Engineering() {
     >
       {/* Foam backlight */}
       <div
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-[780px] h-[280px] rounded-full blur-[120px] opacity-25 pointer-events-none"
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-195 h-70 rounded-full blur-[120px] opacity-25 pointer-events-none"
         style={{
           background:
             "radial-gradient(circle, var(--foam) 0%, transparent 75%)",
@@ -60,7 +60,7 @@ export function Engineering() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4 }}
-            className="md:col-span-3 bento-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between min-h-[260px] hover:border-foam/40 transition-colors"
+            className="md:col-span-3 bento-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between min-h-65 hover:border-foam/40 transition-colors"
           >
             {/* Visual Cluster */}
             <div className="flex items-center justify-center py-6">
@@ -99,7 +99,7 @@ export function Engineering() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.05 }}
-            className="md:col-span-3 bento-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between min-h-[260px] hover:border-foam/40 transition-colors"
+            className="md:col-span-3 bento-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between min-h-65 hover:border-foam/40 transition-colors"
           >
             {/* Concentric DB Ring Visual */}
             <div className="flex items-center justify-center py-4">
@@ -131,7 +131,7 @@ export function Engineering() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.08 }}
-            className="md:col-span-2 bento-card rounded-2xl p-6 flex flex-col justify-between min-h-[220px] hover:border-foam/40 transition-colors"
+            className="md:col-span-2 bento-card rounded-2xl p-6 flex flex-col justify-between min-h-55 hover:border-foam/40 transition-colors"
           >
             <div className="flex items-center justify-center py-5">
               <div className="w-12 h-12 rounded-xl border border-border bg-background flex items-center justify-center text-foam">
@@ -157,7 +157,7 @@ export function Engineering() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.12 }}
-            className="md:col-span-2 bento-card rounded-2xl p-6 flex flex-col justify-between min-h-[220px] hover:border-foam/40 transition-colors"
+            className="md:col-span-2 bento-card rounded-2xl p-6 flex flex-col justify-between min-h-55 hover:border-foam/40 transition-colors"
           >
             <div className="flex items-center justify-center py-5">
               <div className="w-12 h-12 rounded-xl border border-border bg-background flex items-center justify-center text-foam">
@@ -183,7 +183,7 @@ export function Engineering() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.16 }}
-            className="md:col-span-2 bento-card rounded-2xl p-6 flex flex-col justify-between min-h-[220px] hover:border-foam/40 transition-colors"
+            className="md:col-span-2 bento-card rounded-2xl p-6 flex flex-col justify-between min-h-55 hover:border-foam/40 transition-colors"
           >
             <div className="flex items-center justify-center py-5">
               <div className="flex items-center gap-2">

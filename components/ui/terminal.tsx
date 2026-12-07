@@ -270,7 +270,7 @@ export function Terminal() {
   };
 
   return (
-    <div className="border border-border rounded-2xl bg-background font-mono text-xs sm:text-sm flex flex-col h-[62vh] sm:h-[460px] relative w-full overflow-hidden shadow-2xl">
+    <div className="border border-border rounded-2xl bg-background font-mono text-xs sm:text-sm flex flex-col h-[62vh] sm:h-115 relative w-full overflow-hidden shadow-2xl">
       {/* Title Bar */}
       <div className="flex items-center justify-between px-4 py-3 bg-card border-b border-border">
         <div className="flex items-center gap-3">

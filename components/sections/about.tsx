@@ -121,7 +121,7 @@ export function About() {
             transition={{ duration: 0.55 }}
             className="lg:col-span-5 flex justify-center"
           >
-            <div className="relative w-[300px] h-[300px] sm:w-[360px] sm:h-[360px] flex items-center justify-center">
+            <div className="relative w-75 h-75 sm:w-90 sm:h-90 flex items-center justify-center">
               {/* Soft inner glow */}
               <div
                 className="absolute inset-12 rounded-full blur-2xl opacity-25 pointer-events-none"
