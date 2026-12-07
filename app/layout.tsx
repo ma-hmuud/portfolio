@@ -1,43 +1,57 @@
-import { Space_Grotesk, Space_Mono, Inter } from "next/font/google";
+import {
+  Plus_Jakarta_Sans,
+  Instrument_Serif,
+  JetBrains_Mono,
+} from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 import { Metadata } from "next";
 
-const spaceGrotesk = Space_Grotesk({
+const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-heading",
   subsets: ["latin"],
   display: "swap",
 });
 
-const spaceMono = Space_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  display: "swap",
-});
-
-const inter = Inter({
+const plusJakartaBody = Plus_Jakarta_Sans({
   variable: "--font-body",
   subsets: ["latin"],
   display: "swap",
 });
 
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-editorial-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Mahmoud Ahmed — Full Stack Developer",
+  title: "Mahmoud Ahmed — Full-Stack Developer",
   description:
-    "Results-driven Junior Full Stack Developer building scalable web applications. Based in Alexandria, Egypt.",
+    "Full-Stack Developer & B.Sc. Data Science graduate from Alexandria, Egypt building scalable web applications with TypeScript, React, Next.js, NestJS, and PostgreSQL.",
   keywords: [
     "Full Stack Developer",
-    "React Developer",
-    "Next.js",
     "TypeScript",
+    "Next.js",
+    "React",
+    "NestJS",
     "Node.js",
+    "PostgreSQL",
     "Alexandria",
   ],
   authors: [{ name: "Mahmoud Ahmed" }],
   openGraph: {
-    title: "Mahmoud Ahmed — Full Stack Developer",
-    description: "Crafting modern web experiences with precision and care",
+    title: "Mahmoud Ahmed — Full-Stack Developer",
+    description:
+      "Full-Stack Developer building scalable web applications with React, Next.js, Node.js, and PostgreSQL.",
     type: "website",
   },
   icons: {
@@ -53,15 +67,15 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <body
-        className={`${spaceGrotesk.variable} ${inter.variable} ${spaceMono.variable} antialiased selection:bg-accent selection:text-accent-foreground`}
+        className={`${plusJakarta.variable} ${plusJakartaBody.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} antialiased selection:bg-accent selection:text-accent-foreground`}
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="dark"
           enableSystem
           disableTransitionOnChange={false}
         >
-          <div className="bg-noise mix-blend-overlay fixed inset-0 z-50 pointer-events-none" />
+          <div className="bg-noise mix-blend-overlay pointer-events-none" />
           {children}
         </ThemeProvider>
       </body>

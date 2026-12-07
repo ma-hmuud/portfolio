@@ -1,4 +1,6 @@
+import { Github, ArrowUpRight } from "lucide-react";
 import { GithubCalendar } from "./github-calendar";
+import { Button } from "@/components/ui/button";
 
 const USER_CONTRIBUTION_QUERY = `
   query($userName:String!) {
@@ -48,41 +50,49 @@ async function getContributions(userName: string) {
 
 export async function GithubActivity() {
   const data = await getContributions("ma-hmuud");
+
   return (
-    <section id="github" className="py-24 relative bg-background">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="mb-12 text-center max-w-2xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">
-            Recent{" "}
-            <span className="bg-linear-to-r from-accent to-blue-500 bg-clip-text text-transparent">
-              Activity
-            </span>
+    <section
+      id="github"
+      className="py-20 relative bg-background border-b border-border/60"
+    >
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="text-center mb-10">
+          <div className="inline-flex items-center rounded-full border border-foam/30 bg-foam/10 px-3.5 py-1 mb-4 text-xs font-medium text-foam">
+            Open Source
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight uppercase">
+            GitHub Activity
           </h2>
-          <p className="text-muted-foreground">
-            My open source contributions over the last year
-          </p>
         </div>
 
-        <div className="glass-panel p-6 sm:p-10 rounded-none overflow-x-auto shadow-xl flex justify-center">
-          {!data ? (
-            <div className="text-center p-12 text-muted-foreground">
-              <p className="font-bold text-lg mb-2">
-                GitHub Integration Pending
+        <div className="bento-card rounded-2xl p-6 sm:p-10 overflow-x-auto flex justify-center">
+          {!data?.contributionsCollection?.contributionCalendar ? (
+            <div className="text-center py-8 px-4 max-w-md">
+              <p className="text-sm text-muted-foreground mb-5">
+                Explore repositories, full-stack monorepos, and daily commits on
+                GitHub.
               </p>
-              <p>
-                Please add{" "}
-                <code className="text-accent bg-accent/10 px-2 py-1 rounded-none font-mono">
-                  GITHUB_TOKEN
-                </code>{" "}
-                to your{" "}
-                <code className="text-accent bg-accent/10 px-2 py-1 rounded-none font-mono">
-                  .env.local
-                </code>{" "}
-                file to view the interactive contribution graph.
-              </p>
+              <Button
+                asChild
+                variant="outline"
+                className="rounded-full border-border bg-background hover:bg-muted text-xs font-semibold"
+              >
+                <a
+                  href="https://github.com/ma-hmuud"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Github className="mr-2 h-4 w-4" />
+                  github.com/ma-hmuud
+                  <ArrowUpRight className="ml-1.5 h-3.5 w-3.5" />
+                </a>
+              </Button>
             </div>
           ) : (
-            <GithubCalendar calendar={data.contributionsCollection.contributionCalendar} />
+            <GithubCalendar
+              calendar={data.contributionsCollection.contributionCalendar}
+            />
           )}
         </div>
       </div>

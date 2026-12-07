@@ -3,13 +3,26 @@
 import React, { useState, useRef, useEffect } from "react";
 import { motion } from "motion/react";
 
+type HistoryEntry = {
+  input: string;
+  output: React.ReactNode;
+};
+
 export function Terminal() {
-  const [history, setHistory] = useState<
-    { input: string; output: React.ReactNode }[]
-  >([
+  const [history, setHistory] = useState<HistoryEntry[]>([
     {
-      input: "help",
-      output: "Type 'help' to see a list of available commands.",
+      input: "whoami",
+      output: (
+        <div className="space-y-1">
+          <div className="text-foreground font-semibold">
+            Mahmoud Ahmed — Full-Stack Developer
+          </div>
+          <div className="text-muted-foreground text-xs sm:text-sm">
+            B.Sc. Data Science (Alexandria University, &apos;26) · Type
+            &apos;help&apos; for commands.
+          </div>
+        </div>
+      ),
     },
   ]);
   const [input, setInput] = useState("");
@@ -23,47 +36,44 @@ export function Terminal() {
     }
   }, [history]);
 
-  const handleCommand = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!input.trim()) return;
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, []);
 
-    const cmd = input.trim().toLowerCase();
+  const runCommand = (rawCmd: string) => {
+    const cmd = rawCmd.trim().toLowerCase();
+    if (!cmd) return;
+
     let output: React.ReactNode = "";
 
     switch (cmd) {
       case "help":
         output = (
-          <div className="space-y-1 mt-1 mb-2">
-            <div className="text-[#e0def4] font-bold mb-2">
-              Available commands:
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-[#908caa]">
+          <div className="space-y-2 mt-1 mb-2">
+            <div className="text-foreground font-bold">Available commands:</div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-muted-foreground">
               <div>
-                <span className="text-[#c4a7e7] font-bold">whoami</span> -
-                Display profile info
+                <span className="text-accent font-bold">whoami</span> —
+                Profile overview
               </div>
               <div>
-                <span className="text-[#c4a7e7] font-bold">skills</span> - List
-                technical skills
+                <span className="text-accent font-bold">skills</span> —
+                Technical stack
               </div>
               <div>
-                <span className="text-[#c4a7e7] font-bold">projects</span> -
-                View featured work
+                <span className="text-accent font-bold">projects</span> —
+                Featured builds
               </div>
               <div>
-                <span className="text-[#c4a7e7] font-bold">experience</span> -
-                View work history
+                <span className="text-accent font-bold">experience</span> —
+                Work &amp; education
               </div>
               <div>
-                <span className="text-[#c4a7e7] font-bold">github</span> - Get
-                GitHub link
+                <span className="text-accent font-bold">contact</span> —
+                Email &amp; links
               </div>
               <div>
-                <span className="text-[#c4a7e7] font-bold">contact</span> - Show
-                contact info
-              </div>
-              <div>
-                <span className="text-[#c4a7e7] font-bold">clear</span> - Clear
+                <span className="text-accent font-bold">clear</span> — Reset
                 terminal
               </div>
             </div>
@@ -71,73 +81,88 @@ export function Terminal() {
         );
         break;
       case "whoami":
-        output =
-          "Mahmoud Ahmed - Junior Full Stack Developer & BSc in Data Science.";
+        output = (
+          <div className="space-y-1 text-foreground">
+            <div>
+              Mahmoud Ahmed · Alexandria, Egypt · Full-Stack Developer
+            </div>
+            <div className="text-muted-foreground">
+              B.Sc. in Data Science (3.6/4.0, Jul 2026) · TypeScript, React,
+              Next.js, NestJS, Express, PostgreSQL.
+            </div>
+          </div>
+        );
         break;
+      case "stack":
       case "skills":
         output = (
-          <div className="space-y-2 mt-1">
+          <div className="space-y-1.5 mt-1 text-foreground">
             <div>
-              <span className="text-[#31748f] font-bold">Frontend:</span> React,
-              Next.js, Tailwind CSS, TypeScript
+              <span className="text-foam font-bold">Frontend:</span>{" "}
+              TypeScript, React, Next.js, TanStack Query, Tailwind CSS,
+              shadcn/ui
             </div>
             <div>
-              <span className="text-[#31748f] font-bold">Backend:</span>{" "}
-              Node.js, NestJS, Express.js, PostgreSQL, Drizzle
+              <span className="text-foam font-bold">Backend:</span>{" "}
+              Node.js, NestJS, Express.js 5, GraphQL, tRPC, ASP.NET Core
             </div>
             <div>
-              <span className="text-[#31748f] font-bold">Tools:</span> Git,
-              Docker, AWS S3, Linux
+              <span className="text-accent font-bold">Data &amp; Cloud:</span>{" "}
+              PostgreSQL, Drizzle ORM, Prisma, Redis, BullMQ, Docker, AWS S3
             </div>
           </div>
         );
         break;
       case "projects":
         output = (
-          <div className="space-y-1 mt-1">
+          <div className="space-y-1.5 mt-1">
             <div>
-              <span className="text-[#ebbcba]">•</span>{" "}
+              <span className="text-foam">01.</span>{" "}
               <a
                 href="https://skillflow-web-nu.vercel.app/"
                 target="_blank"
-                className="text-[#9ccfd8] hover:underline font-bold"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline font-bold"
               >
                 SkillFlow
               </a>{" "}
-              - AI-powered learning platform
+              — Full-stack React Flow + NestJS GraphQL app (graduation project)
             </div>
             <div>
-              <span className="text-[#ebbcba]">•</span>{" "}
+              <span className="text-foam">02.</span>{" "}
               <a
                 href="https://graphora-visualizer.vercel.app"
                 target="_blank"
-                className="text-[#9ccfd8] hover:underline font-bold"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline font-bold"
               >
                 Graphora
               </a>{" "}
-              - Full-stack graph visualization
+              — Full-stack graph visualization monorepo with BullMQ workers
             </div>
             <div>
-              <span className="text-[#ebbcba]">•</span>{" "}
+              <span className="text-foam">03.</span>{" "}
               <a
                 href="https://swiftshift-scheduler.vercel.app/"
                 target="_blank"
-                className="text-[#9ccfd8] hover:underline font-bold"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline font-bold"
               >
                 Swift Shift
               </a>{" "}
-              - Employee scheduling platform
+              — Employee scheduling platform (Next.js, tRPC, Drizzle)
             </div>
             <div>
-              <span className="text-[#ebbcba]">•</span>{" "}
+              <span className="text-foam">04.</span>{" "}
               <a
                 href="https://shafei.vercel.app/"
                 target="_blank"
-                className="text-[#9ccfd8] hover:underline font-bold"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline font-bold"
               >
                 Shafei Vehicle Management
               </a>{" "}
-              - Enterprise vehicle management system
+              — Production Express 5 / PostgreSQL / Redis fleet app
             </div>
           </div>
         );
@@ -146,64 +171,88 @@ export function Terminal() {
         output = (
           <div className="space-y-2 mt-1">
             <div>
-              <div className="font-bold text-[#e0def4]">
-                Software Developer (Freelance)
+              <div className="font-bold text-foreground">
+                Software Developer (Freelance) — Shafei Vehicle Management
               </div>
-              <div className="text-[#908caa] text-xs">
-                @ Shafei Vehicle Management (2025)
+              <div className="text-muted-foreground text-xs">
+                Apr – Aug 2025 · Express 5, PostgreSQL, Redis, AWS S3, Next.js 15
               </div>
             </div>
             <div>
-              <div className="font-bold text-[#e0def4]">.NET Web Trainee</div>
-              <div className="text-[#908caa] text-xs">
-                @ Digital Egypt Pioneers (2024)
+              <div className="font-bold text-foreground">
+                Instructor &amp; Content Writer — HackerRank Campus Club
+              </div>
+              <div className="text-muted-foreground text-xs">
+                Feb 2024 – Dec 2025 · Mentored 50+ students in Java &amp; OOP
+              </div>
+            </div>
+            <div>
+              <div className="font-bold text-foreground">
+                .NET Web Trainee — Digital Egypt Pioneers Initiative
+              </div>
+              <div className="text-muted-foreground text-xs">
+                Apr – Oct 2024 · ASP.NET Core MVC, Web API, SQL Server
               </div>
             </div>
           </div>
         );
         break;
       case "github":
-        output = (
-          <a
-            href="https://github.com/ma-hmuud"
-            target="_blank"
-            className="text-[#9ccfd8] hover:underline font-bold"
-          >
-            github.com/ma-hmuud
-          </a>
-        );
-        break;
       case "contact":
         output = (
-          <a
-            href="mailto:mahmuud.ahmed.cs@gmail.com"
-            className="text-[#9ccfd8] hover:underline font-bold"
-          >
-            mahmuud.ahmed.cs@gmail.com
-          </a>
+          <div className="space-y-1">
+            <div>
+              Email:{" "}
+              <a
+                href="mailto:mahmuud.ahmed.cs@gmail.com"
+                className="text-foam hover:underline font-bold"
+              >
+                mahmuud.ahmed.cs@gmail.com
+              </a>
+            </div>
+            <div>
+              GitHub:{" "}
+              <a
+                href="https://github.com/ma-hmuud"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-foam hover:underline font-bold"
+              >
+                github.com/ma-hmuud
+              </a>
+            </div>
+            <div>
+              LinkedIn:{" "}
+              <a
+                href="https://www.linkedin.com/in/mahmuud"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-foam hover:underline font-bold"
+              >
+                linkedin.com/in/mahmuud
+              </a>
+            </div>
+          </div>
         );
         break;
       case "clear":
         setHistory([]);
         setInput("");
+        setCursorPos(0);
         return;
       case "sudo":
       case "su":
         output = (
-          <span className="text-[#eb6f92]">
-            Nice try. You don&#39;t have root privileges on Mahmoud&#39;s
-            portfolio. This incident will be reported.
+          <span className="text-destructive">
+            Permission denied: you don&apos;t have root privileges here.
           </span>
         );
         break;
-      case "rm -rf /":
-        output = <span className="text-[#eb6f92]">Access denied.</span>;
-        break;
       case "date":
-        output = new Date().toString();
+        output = new Date().toUTCString();
         break;
       default:
-        output = `Command not found: ${cmd}. Type 'help' to see available commands.`;
+        output = `Command not found: ${cmd}. Type 'help' to list commands.`;
     }
 
     setHistory((prev) => [...prev, { input: cmd, output }]);
@@ -211,45 +260,68 @@ export function Terminal() {
     setCursorPos(0);
   };
 
+  const handleCommand = (e: React.FormEvent) => {
+    e.preventDefault();
+    runCommand(input);
+  };
+
   const handleSelect = (e: React.SyntheticEvent<HTMLInputElement, Event>) => {
     setCursorPos(e.currentTarget.selectionStart || 0);
   };
 
   return (
-    <div className="backdrop-blur-xl border border-[#44415a] rounded-none bg-[#191724] font-mono text-sm sm:text-base flex flex-col h-80 md:h-[400px] relative w-full overflow-hidden shadow-2xl">
-      <div className="flex items-center px-4 py-3 bg-[#1f1d2e] border-b border-[#44415a]">
-        <div className="flex gap-2 mr-4">
-          <div className="w-3 h-3 rounded-none bg-[#eb6f92]" />
-          <div className="w-3 h-3 rounded-none bg-[#f6c177]" />
-          <div className="w-3 h-3 rounded-none bg-[#9ccfd8]" />
+    <div className="border border-border rounded-2xl bg-background font-mono text-xs sm:text-sm flex flex-col h-[62vh] sm:h-[460px] relative w-full overflow-hidden shadow-2xl">
+      {/* Title Bar */}
+      <div className="flex items-center justify-between px-4 py-3 bg-card border-b border-border">
+        <div className="flex items-center gap-3">
+          <div className="flex gap-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-destructive" />
+            <span className="w-2.5 h-2.5 rounded-full bg-gold" />
+            <span className="w-2.5 h-2.5 rounded-full bg-foam" />
+          </div>
+          <span className="text-xs text-muted-foreground tracking-wider uppercase">
+            mahmoud@dev:~
+          </span>
         </div>
-        <div className="font-mono text-xs text-[#908caa] tracking-widest uppercase">
-          mahmoud@sys:~
+
+        <div className="hidden sm:flex items-center gap-1.5">
+          {["help", "skills", "projects", "experience", "clear"].map(
+            (quickCmd) => (
+              <button
+                key={quickCmd}
+                type="button"
+                onClick={() => runCommand(quickCmd)}
+                className="px-2.5 py-0.5 rounded-full text-[11px] border border-border bg-background text-muted-foreground hover:text-foam hover:border-foam/50 transition-colors cursor-pointer"
+              >
+                {quickCmd}
+              </button>
+            )
+          )}
         </div>
       </div>
 
+      {/* Scrollback */}
       <div
         ref={containerRef}
-        className="mt-4 flex-1 overflow-y-auto space-y-3 p-4 pb-4 scroll-smooth text-[#e0def4]"
+        onClick={() => inputRef.current?.focus()}
+        className="flex-1 overflow-y-auto space-y-3.5 p-4 sm:p-5 scroll-smooth text-foreground cursor-text"
       >
         {history.map((cmd, i) => (
           <div key={i}>
             <div className="flex gap-2">
-              <span className="text-[#ebbcba]">mahmoud@sys:~$</span>
-              <span className="text-[#e0def4]">{cmd.input}</span>
+              <span className="text-foam shrink-0">mahmoud@dev:~$</span>
+              <span className="text-foreground break-all">{cmd.input}</span>
             </div>
-            <div className="text-[#908caa] pl-4 mt-1">{cmd.output}</div>
+            <div className="text-muted-foreground pl-4 mt-1.5 leading-relaxed">
+              {cmd.output}
+            </div>
           </div>
         ))}
 
-        <form
-          onSubmit={handleCommand}
-          className="flex gap-2 mt-4 relative cursor-text"
-          onClick={() => inputRef.current?.focus()}
-        >
-          <span className="text-[#ebbcba] shrink-0">mahmoud@sys:~$</span>
-          <div className="relative flex-1 flex items-center h-6">
-            <span className="text-[#e0def4] whitespace-pre">
+        <form onSubmit={handleCommand} className="flex gap-2 pt-1 relative">
+          <span className="text-foam shrink-0">mahmoud@dev:~$</span>
+          <div className="relative flex-1 flex items-center min-h-6">
+            <span className="text-foreground whitespace-pre">
               {input.slice(0, cursorPos)}
             </span>
             <motion.span
@@ -257,18 +329,17 @@ export function Terminal() {
               initial={{ opacity: 1 }}
               animate={{ opacity: [1, 0, 1] }}
               transition={{
-                opacity: { duration: 1.2, repeat: Infinity, ease: "easeInOut" },
-                layout: { type: "tween", duration: 0.1, ease: "easeOut" },
+                opacity: { duration: 1.1, repeat: Infinity, ease: "easeInOut" },
+                layout: { type: "tween", duration: 0.08, ease: "easeOut" },
               }}
-              className="inline-block w-2.5 h-[1.1rem] bg-[#ebbcba] shrink-0 relative top-px"
+              className="inline-block w-2 h-4 bg-accent shrink-0"
             />
-            <span className="text-[#e0def4] whitespace-pre">
+            <span className="text-foreground whitespace-pre">
               {input.slice(cursorPos)}
             </span>
-
             {!input && (
-              <span className="text-[#908caa] absolute left-0 pointer-events-none">
-                Type a command...
+              <span className="text-muted-foreground/70 ml-2 pointer-events-none text-xs">
+                type &apos;help&apos;...
               </span>
             )}
 
@@ -286,6 +357,7 @@ export function Terminal() {
               className="absolute inset-0 opacity-0 cursor-text w-full"
               autoComplete="off"
               spellCheck="false"
+              aria-label="Interactive terminal command input"
             />
           </div>
         </form>

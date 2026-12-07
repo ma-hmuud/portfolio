@@ -1,37 +1,46 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
 
-/* 
-  PREMIUM MODERN REDESIGN
-  Sleek, Refined, Glassmorphic
+/*
+  ROSÉ PINE THEME
+  Dawn (Light) & Main (Dark)
 */
 
 :root {
-  /* Rosé Pine Dawn (Light) */
+  /* Rosé Pine Dawn */
   --background: #faf4ed;
   --foreground: #575279;
   --muted: #f2e9e1;
   --muted-foreground: #797593;
   --border: #dfdad9;
-  
-  --accent: #d7827e;
-  --accent-foreground: #faf4ed;
-  
+
+  --popover: #fffaf3;
+  --popover-foreground: #575279;
+
+  --accent: #907aa9; /* Iris */
+  --accent-secondary: #d7827e; /* Rose */
+  --accent-foreground: #fffaf3;
+
+  --pine: #286983;
+  --foam: #56949f;
+  --gold: #ea9d34;
+
   --card: #fffaf3;
   --card-foreground: #575279;
-  
+
   --primary: #575279;
   --primary-foreground: #faf4ed;
   --secondary: #f2e9e1;
   --secondary-foreground: #575279;
-  
+
   --destructive: #b4637a;
   --input: #f2e9e1;
-  --ring: #d7827e;
-  --radius: 0rem;
-  
+  --ring: #907aa9;
+  --radius: 0.75rem;
+
   /* GitHub Heatmap (Dawn) */
   --heat-0: #f2e9e1;
   --heat-1: #dfdad9;
@@ -41,31 +50,39 @@
 }
 
 .dark {
-  /* Rosé Pine (Dark) */
+  /* Rosé Pine */
   --background: #191724;
   --foreground: #e0def4;
   --muted: #26233a;
   --muted-foreground: #908caa;
-  --border: #44415a;
-  
-  --accent: #ebbcba;
+  --border: #403d52;
+
+  --popover: #1f1d2e;
+  --popover-foreground: #e0def4;
+
+  --accent: #c4a7e7; /* Iris */
+  --accent-secondary: #ebbcba; /* Rose */
   --accent-foreground: #191724;
-  
+
+  --pine: #31748f;
+  --foam: #9ccfd8;
+  --gold: #f6c177;
+
   --card: #1f1d2e;
   --card-foreground: #e0def4;
-  
+
   --primary: #e0def4;
   --primary-foreground: #191724;
   --secondary: #26233a;
   --secondary-foreground: #e0def4;
-  
+
   --destructive: #eb6f92;
   --input: #26233a;
-  --ring: #ebbcba;
+  --ring: #c4a7e7;
 
-  /* GitHub Heatmap (Dark) */
+  /* GitHub Heatmap (Rosé Pine) */
   --heat-0: #26233a;
-  --heat-1: #44415a;
+  --heat-1: #403d52;
   --heat-2: #31748f;
   --heat-3: #9ccfd8;
   --heat-4: #ebbcba;
@@ -77,8 +94,14 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
   --color-accent: var(--accent);
+  --color-accent-secondary: var(--accent-secondary);
   --color-accent-foreground: var(--accent-foreground);
+  --color-pine: var(--pine);
+  --color-foam: var(--foam);
+  --color-gold: var(--gold);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-primary: var(--primary);
@@ -88,11 +111,12 @@
   --color-destructive: var(--destructive);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  
+
   --font-sans: var(--font-heading), system-ui, sans-serif;
   --font-body: var(--font-body), system-ui, sans-serif;
+  --font-serif: var(--font-editorial-serif), Georgia, serif;
   --font-mono: var(--font-mono), monospace;
-  
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -116,17 +140,22 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-sans);
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
-.text-gradient {
-  background: linear-gradient(135deg, var(--accent) 0%, #31748f 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.font-editorial {
+  font-family: var(--font-editorial-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 ::selection {
@@ -135,46 +164,68 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 8px;
 }
 ::-webkit-scrollbar-track {
   background: var(--background);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--muted-foreground);
-  border-radius: 5px;
+  background: var(--border);
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent);
 }
 
-/* Premium utilities */
-.glass-panel {
-  background: color-mix(in srgb, var(--card) 60%, transparent);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+/* Subtle architectural grid */
+.bg-grid-subtle {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--border) 35%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--border) 35%, transparent) 1px,
+      transparent 1px
+    );
 }
 
+.bento-card {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--card) 96%, var(--foreground) 2%) 0%,
+    var(--card) 100%
+  );
+  border: 1px solid var(--border);
+}
 
 .bg-noise {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-  opacity: 0.03;
+  opacity: 0.025;
   pointer-events: none;
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: 50;
 }
 
-/* Ambient animated background glows */
-.glow-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.3;
-  z-index: 0;
-  pointer-events: none;
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
 }
 
 @layer base {
