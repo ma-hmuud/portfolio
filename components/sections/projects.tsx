@@ -38,7 +38,7 @@ export function Projects() {
               <div>
                 <Link
                   href={`/projects/${project.slug}`}
-                  className="block relative aspect-[16/10] overflow-hidden border-b border-border bg-muted"
+                  className="block relative aspect-16/10 overflow-hidden border-b border-border bg-muted"
                 >
                   <Image
                     src={project.image}

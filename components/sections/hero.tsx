@@ -11,7 +11,7 @@ export function Hero() {
       className="relative pt-16 border-b border-border/60 overflow-hidden"
     >
       {/* Full-width wide Hinata GIF backdrop with smooth fade transitions */}
-      <div className="relative w-full h-[320px] sm:h-[370px] md:h-[400px] overflow-hidden">
+      <div className="relative w-full h-80 sm:h-92.5 md:h-100 overflow-hidden">
         <motion.img
           src="/luffy.gif"
           alt="Hinata Shoyo from Haikyuu"
@@ -22,8 +22,8 @@ export function Hero() {
         />
 
         {/* Smooth edge fade transitions into Rosé Pine background */}
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/75 to-background/30 pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/60 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-linear-to-t from-background via-background/75 to-background/30 pointer-events-none" />
+        <div className="absolute inset-0 bg-linear-to-r from-background/95 via-background/60 to-transparent pointer-events-none" />
 
         {/* Intro content anchored cleanly inside the wide banner */}
         <div className="absolute inset-0 flex items-end pb-8 sm:pb-10">
