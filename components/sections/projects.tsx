@@ -10,84 +10,90 @@ export function Projects() {
   return (
     <section
       id="projects"
-      className="py-20 md:py-28 relative bg-background border-b border-border/60"
+      className="py-10 md:py-14 border-b border-border/60"
     >
-      <div className="max-w-6xl mx-auto px-6">
-        {/* Centered Header matching reference */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45 }}
-          className="text-center mb-14"
-        >
-          <div className="inline-flex items-center rounded-full border border-foam/30 bg-foam/10 px-3.5 py-1 mb-4 text-xs font-medium text-foam">
-            Featured Projects
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight uppercase">
-            Software That{" "}
-            <span className="font-editorial font-normal capitalize text-foam">
-              Performs
-            </span>{" "}
-            in Production
+      <div className="max-w-5xl mx-auto px-6">
+        <div className="mb-7">
+          <h2 className="font-mono text-xs uppercase tracking-widest text-accent mb-1.5">
+            Projects
           </h2>
-        </motion.div>
+          <p className="text-xl sm:text-2xl font-bold tracking-tight">
+            Selected Work
+          </p>
+        </div>
 
-        {/* 2x2 Project Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {projects.map((project, idx) => (
             <motion.article
               key={project.slug}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.45, delay: idx * 0.06 }}
-              className="group"
+              viewport={{ once: true, margin: "-30px" }}
+              transition={{ duration: 0.35, delay: idx * 0.04 }}
+              className="group rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between hover:border-accent/60 transition-colors"
             >
-              {/* Screenshot Frame */}
-              <Link
-                href={`/projects/${project.slug}`}
-                className="block relative aspect-16/10 rounded-2xl overflow-hidden border border-border bg-card mb-4"
-              >
-                <Image
-                  src={project.image}
-                  alt={`${project.title} preview`}
-                  fill
-                  className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              </Link>
+              <div>
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className="block relative aspect-[16/10] overflow-hidden border-b border-border bg-muted"
+                >
+                  <Image
+                    src={project.image}
+                    alt={`${project.title} preview`}
+                    fill
+                    className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  />
+                </Link>
 
-              {/* Title + Summary + Arrow Row */}
-              <div className="flex items-start justify-between gap-4 px-1">
-                <div>
-                  <Link
-                    href={`/projects/${project.slug}`}
-                    className="inline-block"
-                  >
-                    <h3 className="text-lg sm:text-xl font-bold text-foreground group-hover:text-foam transition-colors">
-                      {project.title}{" "}
-                      <span className="text-sm font-normal text-muted-foreground">
-                        ({project.year})
-                      </span>
-                    </h3>
-                  </Link>
-                  <p className="text-xs sm:text-sm text-muted-foreground mt-1">
-                    {project.summaryLine}
+                <div className="p-5">
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <Link href={`/projects/${project.slug}`}>
+                      <h3 className="text-lg font-bold text-foreground group-hover:text-accent transition-colors">
+                        {project.title}
+                      </h3>
+                    </Link>
+                    <span className="font-mono text-xs text-muted-foreground">
+                      {project.year}
+                    </span>
+                  </div>
+
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+                    {project.description}
                   </p>
-                </div>
 
-                <div className="flex items-center gap-2 shrink-0 pt-1">
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.stack.slice(0, 5).map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2 py-0.5 rounded border border-border bg-background text-[11px] font-mono text-muted-foreground"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="px-5 py-3.5 border-t border-border bg-muted/30 flex items-center justify-between">
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className="inline-flex items-center font-mono text-xs font-medium text-accent hover:underline"
+                >
+                  Case Study
+                  <ArrowRight className="ml-1.5 w-3.5 h-3.5" />
+                </Link>
+
+                <div className="flex items-center gap-3 text-muted-foreground">
                   {project.github !== "#" && (
                     <a
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${project.title} source code`}
-                      className="p-2 rounded-full border border-border bg-card text-muted-foreground hover:text-foreground hover:border-accent/50 transition-colors"
+                      className="hover:text-foreground transition-colors"
                     >
-                      <Github className="w-3.5 h-3.5" />
+                      <Github className="w-4 h-4" />
                     </a>
                   )}
                   {project.live !== "#" && (
@@ -96,18 +102,11 @@ export function Projects() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${project.title} live site`}
-                      className="p-2 rounded-full border border-border bg-card text-muted-foreground hover:text-foreground hover:border-accent/50 transition-colors"
+                      className="hover:text-foreground transition-colors"
                     >
-                      <ExternalLink className="w-3.5 h-3.5" />
+                      <ExternalLink className="w-4 h-4" />
                     </a>
                   )}
-                  <Link
-                    href={`/projects/${project.slug}`}
-                    aria-label={`Read ${project.title} case study`}
-                    className="p-2 rounded-full border border-border bg-card text-foreground group-hover:bg-accent group-hover:text-accent-foreground group-hover:border-accent transition-colors"
-                  >
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
                 </div>
               </div>
             </motion.article>

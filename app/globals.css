@@ -20,8 +20,8 @@
   --popover: #fffaf3;
   --popover-foreground: #575279;
 
-  --accent: #907aa9; /* Iris */
-  --accent-secondary: #d7827e; /* Rose */
+  --accent: #d7827e; /* Rose */
+  --accent-secondary: #907aa9; /* Iris */
   --accent-foreground: #fffaf3;
 
   --pine: #286983;
@@ -38,8 +38,8 @@
 
   --destructive: #b4637a;
   --input: #f2e9e1;
-  --ring: #907aa9;
-  --radius: 0.75rem;
+  --ring: #d7827e;
+  --radius: 0.5rem;
 
   /* GitHub Heatmap (Dawn) */
   --heat-0: #f2e9e1;
@@ -60,8 +60,8 @@
   --popover: #1f1d2e;
   --popover-foreground: #e0def4;
 
-  --accent: #c4a7e7; /* Iris */
-  --accent-secondary: #ebbcba; /* Rose */
+  --accent: #ebbcba; /* Rose */
+  --accent-secondary: #c4a7e7; /* Iris */
   --accent-foreground: #191724;
 
   --pine: #31748f;
@@ -78,7 +78,7 @@
 
   --destructive: #eb6f92;
   --input: #26233a;
-  --ring: #c4a7e7;
+  --ring: #ebbcba;
 
   /* GitHub Heatmap (Rosé Pine) */
   --heat-0: #26233a;
@@ -101,7 +101,6 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-pine: var(--pine);
   --color-foam: var(--foam);
-  --color-gold: var(--gold);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-primary: var(--primary);
@@ -112,10 +111,9 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --font-sans: var(--font-heading), system-ui, sans-serif;
-  --font-body: var(--font-body), system-ui, sans-serif;
-  --font-serif: var(--font-editorial-serif), Georgia, serif;
-  --font-mono: var(--font-mono), monospace;
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-body: var(--font-geist), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -132,7 +130,7 @@ html {
 }
 
 body {
-  font-family: var(--font-body);
+  font-family: var(--font-sans);
   background: var(--background);
   color: var(--foreground);
   min-height: 100vh;
@@ -149,13 +147,6 @@ h6 {
   font-family: var(--font-sans);
   font-weight: 700;
   letter-spacing: -0.025em;
-}
-
-.font-editorial {
-  font-family: var(--font-editorial-serif), Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
 }
 
 ::selection {
@@ -175,57 +166,6 @@ h6 {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent);
-}
-
-/* Subtle architectural grid */
-.bg-grid-subtle {
-  background-size: 40px 40px;
-  background-image:
-    linear-gradient(
-      to right,
-      color-mix(in srgb, var(--border) 35%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--border) 35%, transparent) 1px,
-      transparent 1px
-    );
-}
-
-.bento-card {
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--card) 96%, var(--foreground) 2%) 0%,
-    var(--card) 100%
-  );
-  border: 1px solid var(--border);
-}
-
-.bg-noise {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-  opacity: 0.025;
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-}
-
-@keyframes marquee-scroll {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: nowrap !important;
-  width: max-content;
-  animation: marquee-scroll 26s linear infinite;
 }
 
 @layer base {

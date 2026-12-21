@@ -1,44 +1,27 @@
-import {
-  Plus_Jakarta_Sans,
-  Instrument_Serif,
-  JetBrains_Mono,
-} from "next/font/google";
+import { Geist, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
+import { CursorBackground } from "@/components/ui/cursor-background";
 import "./globals.css";
 import { Metadata } from "next";
 
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-heading",
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const plusJakartaBody = Plus_Jakarta_Sans({
-  variable: "--font-body",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-editorial-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
+  variable: "--font-jetbrains",
   subsets: ["latin"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Mahmoud Ahmed — Full-Stack Developer",
+  title: "Mahmoud Ahmed — Full-Stack Software Engineer",
   description:
-    "Full-Stack Developer & B.Sc. Data Science graduate from Alexandria, Egypt building scalable web applications with TypeScript, React, Next.js, NestJS, and PostgreSQL.",
+    "Full-Stack Software Engineer & B.Sc. Data Science graduate from Alexandria, Egypt building scalable web applications with TypeScript, React, Next.js, NestJS, and PostgreSQL.",
   keywords: [
-    "Full Stack Developer",
+    "Full Stack Software Engineer",
     "TypeScript",
     "Next.js",
     "React",
@@ -49,9 +32,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Mahmoud Ahmed" }],
   openGraph: {
-    title: "Mahmoud Ahmed — Full-Stack Developer",
+    title: "Mahmoud Ahmed — Full-Stack Software Engineer",
     description:
-      "Full-Stack Developer building scalable web applications with React, Next.js, Node.js, and PostgreSQL.",
+      "Full-Stack Software Engineer building scalable web applications with TypeScript, Next.js, Node.js, and PostgreSQL.",
     type: "website",
   },
   icons: {
@@ -67,7 +50,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <body
-        className={`${plusJakarta.variable} ${plusJakartaBody.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} antialiased selection:bg-accent selection:text-accent-foreground`}
+        className={`${geist.variable} ${jetbrainsMono.variable} antialiased selection:bg-accent selection:text-accent-foreground`}
       >
         <ThemeProvider
           attribute="class"
@@ -75,8 +58,8 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange={false}
         >
-          <div className="bg-noise mix-blend-overlay pointer-events-none" />
-          {children}
+          <CursorBackground />
+          <div className="relative z-10">{children}</div>
         </ThemeProvider>
       </body>
     </html>

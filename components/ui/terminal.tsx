@@ -14,10 +14,10 @@ export function Terminal() {
       input: "whoami",
       output: (
         <div className="space-y-1">
-          <div className="text-foreground font-semibold">
-            Mahmoud Ahmed — Full-Stack Developer
+          <div className="text-[#e0def4] font-semibold">
+            Mahmoud Ahmed — Full-Stack Software Engineer
           </div>
-          <div className="text-muted-foreground text-xs sm:text-sm">
+          <div className="text-[#908caa] text-xs sm:text-sm">
             B.Sc. Data Science (Alexandria University, &apos;26) · Type
             &apos;help&apos; for commands.
           </div>
@@ -50,30 +50,30 @@ export function Terminal() {
       case "help":
         output = (
           <div className="space-y-2 mt-1 mb-2">
-            <div className="text-foreground font-bold">Available commands:</div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-muted-foreground">
+            <div className="text-[#e0def4] font-bold">Available commands:</div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-[#908caa]">
               <div>
-                <span className="text-accent font-bold">whoami</span> —
+                <span className="text-[#c4a7e7] font-bold">whoami</span> —
                 Profile overview
               </div>
               <div>
-                <span className="text-accent font-bold">skills</span> —
+                <span className="text-[#c4a7e7] font-bold">skills</span> —
                 Technical stack
               </div>
               <div>
-                <span className="text-accent font-bold">projects</span> —
+                <span className="text-[#c4a7e7] font-bold">projects</span> —
                 Featured builds
               </div>
               <div>
-                <span className="text-accent font-bold">experience</span> —
+                <span className="text-[#c4a7e7] font-bold">experience</span> —
                 Work &amp; education
               </div>
               <div>
-                <span className="text-accent font-bold">contact</span> —
+                <span className="text-[#c4a7e7] font-bold">contact</span> —
                 Email &amp; links
               </div>
               <div>
-                <span className="text-accent font-bold">clear</span> — Reset
+                <span className="text-[#c4a7e7] font-bold">clear</span> — Reset
                 terminal
               </div>
             </div>
@@ -82,11 +82,11 @@ export function Terminal() {
         break;
       case "whoami":
         output = (
-          <div className="space-y-1 text-foreground">
+          <div className="space-y-1 text-[#e0def4]">
             <div>
-              Mahmoud Ahmed · Alexandria, Egypt · Full-Stack Developer
+              Mahmoud Ahmed · Alexandria, Egypt · Full-Stack Software Engineer
             </div>
-            <div className="text-muted-foreground">
+            <div className="text-[#908caa]">
               B.Sc. in Data Science (3.6/4.0, Jul 2026) · TypeScript, React,
               Next.js, NestJS, Express, PostgreSQL.
             </div>
@@ -96,18 +96,18 @@ export function Terminal() {
       case "stack":
       case "skills":
         output = (
-          <div className="space-y-1.5 mt-1 text-foreground">
+          <div className="space-y-1.5 mt-1 text-[#e0def4]">
             <div>
-              <span className="text-foam font-bold">Frontend:</span>{" "}
+              <span className="text-[#9ccfd8] font-bold">Frontend:</span>{" "}
               TypeScript, React, Next.js, TanStack Query, Tailwind CSS,
               shadcn/ui
             </div>
             <div>
-              <span className="text-foam font-bold">Backend:</span>{" "}
+              <span className="text-[#ebbcba] font-bold">Backend:</span>{" "}
               Node.js, NestJS, Express.js 5, GraphQL, tRPC, ASP.NET Core
             </div>
             <div>
-              <span className="text-accent font-bold">Data &amp; Cloud:</span>{" "}
+              <span className="text-[#c4a7e7] font-bold">Data &amp; Cloud:</span>{" "}
               PostgreSQL, Drizzle ORM, Prisma, Redis, BullMQ, Docker, AWS S3
             </div>
           </div>
@@ -117,48 +117,48 @@ export function Terminal() {
         output = (
           <div className="space-y-1.5 mt-1">
             <div>
-              <span className="text-foam">01.</span>{" "}
+              <span className="text-[#ebbcba]">01.</span>{" "}
               <a
                 href="https://skillflow-web-nu.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-accent hover:underline font-bold"
+                className="text-[#9ccfd8] hover:underline font-bold"
               >
                 SkillFlow
               </a>{" "}
               — Full-stack React Flow + NestJS GraphQL app (graduation project)
             </div>
             <div>
-              <span className="text-foam">02.</span>{" "}
+              <span className="text-[#ebbcba]">02.</span>{" "}
               <a
                 href="https://graphora-visualizer.vercel.app"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-accent hover:underline font-bold"
+                className="text-[#9ccfd8] hover:underline font-bold"
               >
                 Graphora
               </a>{" "}
               — Full-stack graph visualization monorepo with BullMQ workers
             </div>
             <div>
-              <span className="text-foam">03.</span>{" "}
+              <span className="text-[#ebbcba]">03.</span>{" "}
               <a
                 href="https://swiftshift-scheduler.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-accent hover:underline font-bold"
+                className="text-[#9ccfd8] hover:underline font-bold"
               >
                 Swift Shift
               </a>{" "}
               — Employee scheduling platform (Next.js, tRPC, Drizzle)
             </div>
             <div>
-              <span className="text-foam">04.</span>{" "}
+              <span className="text-[#ebbcba]">04.</span>{" "}
               <a
                 href="https://shafei.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-accent hover:underline font-bold"
+                className="text-[#9ccfd8] hover:underline font-bold"
               >
                 Shafei Vehicle Management
               </a>{" "}
@@ -171,26 +171,26 @@ export function Terminal() {
         output = (
           <div className="space-y-2 mt-1">
             <div>
-              <div className="font-bold text-foreground">
+              <div className="font-bold text-[#e0def4]">
                 Software Developer (Freelance) — Shafei Vehicle Management
               </div>
-              <div className="text-muted-foreground text-xs">
+              <div className="text-[#908caa] text-xs">
                 Apr – Aug 2025 · Express 5, PostgreSQL, Redis, AWS S3, Next.js 15
               </div>
             </div>
             <div>
-              <div className="font-bold text-foreground">
+              <div className="font-bold text-[#e0def4]">
                 Instructor &amp; Content Writer — HackerRank Campus Club
               </div>
-              <div className="text-muted-foreground text-xs">
+              <div className="text-[#908caa] text-xs">
                 Feb 2024 – Dec 2025 · Mentored 50+ students in Java &amp; OOP
               </div>
             </div>
             <div>
-              <div className="font-bold text-foreground">
+              <div className="font-bold text-[#e0def4]">
                 .NET Web Trainee — Digital Egypt Pioneers Initiative
               </div>
-              <div className="text-muted-foreground text-xs">
+              <div className="text-[#908caa] text-xs">
                 Apr – Oct 2024 · ASP.NET Core MVC, Web API, SQL Server
               </div>
             </div>
@@ -205,7 +205,7 @@ export function Terminal() {
               Email:{" "}
               <a
                 href="mailto:mahmuud.ahmed.cs@gmail.com"
-                className="text-foam hover:underline font-bold"
+                className="text-[#9ccfd8] hover:underline font-bold"
               >
                 mahmuud.ahmed.cs@gmail.com
               </a>
@@ -216,7 +216,7 @@ export function Terminal() {
                 href="https://github.com/ma-hmuud"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-foam hover:underline font-bold"
+                className="text-[#9ccfd8] hover:underline font-bold"
               >
                 github.com/ma-hmuud
               </a>
@@ -227,7 +227,7 @@ export function Terminal() {
                 href="https://www.linkedin.com/in/mahmuud"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-foam hover:underline font-bold"
+                className="text-[#9ccfd8] hover:underline font-bold"
               >
                 linkedin.com/in/mahmuud
               </a>
@@ -243,7 +243,7 @@ export function Terminal() {
       case "sudo":
       case "su":
         output = (
-          <span className="text-destructive">
+          <span className="text-[#eb6f92]">
             Permission denied: you don&apos;t have root privileges here.
           </span>
         );
@@ -270,16 +270,16 @@ export function Terminal() {
   };
 
   return (
-    <div className="border border-border rounded-2xl bg-background font-mono text-xs sm:text-sm flex flex-col h-[62vh] sm:h-115 relative w-full overflow-hidden shadow-2xl">
+    <div className="border border-[#403d52] rounded-xl bg-[#191724] font-mono text-xs sm:text-sm flex flex-col h-[62vh] sm:h-[460px] relative w-full overflow-hidden shadow-2xl">
       {/* Title Bar */}
-      <div className="flex items-center justify-between px-4 py-3 bg-card border-b border-border">
+      <div className="flex items-center justify-between px-4 py-3 bg-[#1f1d2e] border-b border-[#403d52]">
         <div className="flex items-center gap-3">
           <div className="flex gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-destructive" />
-            <span className="w-2.5 h-2.5 rounded-full bg-gold" />
-            <span className="w-2.5 h-2.5 rounded-full bg-foam" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#eb6f92]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#f6c177]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#9ccfd8]" />
           </div>
-          <span className="text-xs text-muted-foreground tracking-wider uppercase">
+          <span className="text-xs text-[#908caa] tracking-wider uppercase">
             mahmoud@dev:~
           </span>
         </div>
@@ -291,7 +291,7 @@ export function Terminal() {
                 key={quickCmd}
                 type="button"
                 onClick={() => runCommand(quickCmd)}
-                className="px-2.5 py-0.5 rounded-full text-[11px] border border-border bg-background text-muted-foreground hover:text-foam hover:border-foam/50 transition-colors cursor-pointer"
+                className="px-2.5 py-0.5 rounded-full text-[11px] border border-[#403d52] bg-[#191724] text-[#908caa] hover:text-[#ebbcba] hover:border-[#ebbcba]/50 transition-colors cursor-pointer"
               >
                 {quickCmd}
               </button>
@@ -304,24 +304,24 @@ export function Terminal() {
       <div
         ref={containerRef}
         onClick={() => inputRef.current?.focus()}
-        className="flex-1 overflow-y-auto space-y-3.5 p-4 sm:p-5 scroll-smooth text-foreground cursor-text"
+        className="flex-1 overflow-y-auto space-y-3.5 p-4 sm:p-5 scroll-smooth text-[#e0def4] cursor-text"
       >
         {history.map((cmd, i) => (
           <div key={i}>
             <div className="flex gap-2">
-              <span className="text-foam shrink-0">mahmoud@dev:~$</span>
-              <span className="text-foreground break-all">{cmd.input}</span>
+              <span className="text-[#ebbcba] shrink-0">mahmoud@dev:~$</span>
+              <span className="text-[#e0def4] break-all">{cmd.input}</span>
             </div>
-            <div className="text-muted-foreground pl-4 mt-1.5 leading-relaxed">
+            <div className="text-[#908caa] pl-4 mt-1.5 leading-relaxed">
               {cmd.output}
             </div>
           </div>
         ))}
 
         <form onSubmit={handleCommand} className="flex gap-2 pt-1 relative">
-          <span className="text-foam shrink-0">mahmoud@dev:~$</span>
+          <span className="text-[#ebbcba] shrink-0">mahmoud@dev:~$</span>
           <div className="relative flex-1 flex items-center min-h-6">
-            <span className="text-foreground whitespace-pre">
+            <span className="text-[#e0def4] whitespace-pre">
               {input.slice(0, cursorPos)}
             </span>
             <motion.span
@@ -332,13 +332,13 @@ export function Terminal() {
                 opacity: { duration: 1.1, repeat: Infinity, ease: "easeInOut" },
                 layout: { type: "tween", duration: 0.08, ease: "easeOut" },
               }}
-              className="inline-block w-2 h-4 bg-accent shrink-0"
+              className="inline-block w-2 h-4 bg-[#c4a7e7] shrink-0"
             />
-            <span className="text-foreground whitespace-pre">
+            <span className="text-[#e0def4] whitespace-pre">
               {input.slice(cursorPos)}
             </span>
             {!input && (
-              <span className="text-muted-foreground/70 ml-2 pointer-events-none text-xs">
+              <span className="text-[#6e6a86] ml-2 pointer-events-none text-xs">
                 type &apos;help&apos;...
               </span>
             )}

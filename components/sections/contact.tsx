@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "motion/react";
-import { ArrowRight, Check, Copy } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const EMAIL = "mahmuud.ahmed.cs@gmail.com";
@@ -21,53 +21,56 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 md:py-32 relative bg-background">
-      <div className="max-w-3xl mx-auto px-6 text-center">
+    <section id="contact" className="py-10 md:py-14 border-t border-border/60">
+      <div className="max-w-5xl mx-auto px-6">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.45 }}
+          transition={{ duration: 0.35 }}
+          className="rounded-xl border border-border bg-card/90 backdrop-blur-sm p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6"
         >
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-4 leading-[1.08]">
-            Let&apos;s Build
-            <br />
-            Something{" "}
-            <span className="font-editorial font-normal">Amazing</span>
-          </h2>
+          <div>
+            <h2 className="font-mono text-xs uppercase tracking-widest text-accent mb-1.5">
+              Contact
+            </h2>
+            <p className="text-xl sm:text-2xl font-bold tracking-tight mb-1">
+              Get in touch
+            </p>
+            <p className="text-sm text-muted-foreground">
+              Open to full-stack &amp; backend roles, or building something new
+              together.
+            </p>
+          </div>
 
-          <p className="text-sm sm:text-base text-muted-foreground max-w-md mx-auto mb-8 leading-relaxed">
-            Have a product, engineering role, or collaboration in mind? Let&apos;s
-            build something solid together.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <Button
               asChild
-              size="lg"
-              className="rounded-full h-11 px-7 bg-accent text-accent-foreground hover:bg-accent/90 text-xs font-semibold shadow-lg shadow-accent/25"
+              size="sm"
+              className="rounded-md h-9 px-4 bg-accent text-accent-foreground hover:bg-accent/90 text-xs font-semibold"
             >
               <a href={`mailto:${EMAIL}`}>
-                Get In Touch
-                <ArrowRight className="ml-2 h-4 w-4" />
+                <Mail className="mr-1.5 h-3.5 w-3.5" />
+                Email Me
+                <ArrowUpRight className="ml-1 h-3.5 w-3.5" />
               </a>
             </Button>
 
             <Button
               type="button"
               variant="outline"
-              size="lg"
+              size="sm"
               onClick={handleCopy}
-              className="rounded-full h-11 px-5 border-border bg-card hover:bg-muted text-xs font-mono"
+              className="rounded-md h-9 px-3.5 border-border bg-background hover:bg-muted font-mono text-xs"
             >
               {copied ? (
                 <>
-                  <Check className="mr-2 h-3.5 w-3.5 text-foam" />
+                  <Check className="mr-1.5 h-3.5 w-3.5 text-foam" />
                   Copied
                 </>
               ) : (
                 <>
-                  <Copy className="mr-2 h-3.5 w-3.5 text-muted-foreground" />
+                  <Copy className="mr-1.5 h-3.5 w-3.5 text-muted-foreground" />
                   {EMAIL}
                 </>
               )}

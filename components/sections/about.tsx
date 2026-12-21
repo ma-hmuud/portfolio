@@ -1,158 +1,169 @@
 "use client";
 
 import { motion } from "motion/react";
-import { ArrowRight } from "lucide-react";
 
-const orbitNodes = [
-  { label: "React", pos: "top-4 left-1/2 -translate-x-1/2" },
-  { label: "Next.js", pos: "top-16 right-6 sm:right-10" },
-  { label: "NestJS", pos: "bottom-16 right-6 sm:right-10" },
-  { label: "TS", pos: "bottom-4 left-1/2 -translate-x-1/2" },
-  { label: "PG", pos: "bottom-16 left-6 sm:left-10" },
-  { label: "Node", pos: "top-16 left-6 sm:left-10" },
-];
-
-const credentials = [
+const experience = [
   {
-    title: "Shafei Vehicle Management",
-    meta: "Freelance · 2025",
-    detail: "Express 5, PostgreSQL, Redis & Next.js 15 (-40% load time).",
+    role: "Software Developer (Freelance)",
+    org: "Shafei Vehicle Management App",
+    period: "Apr – Aug 2025",
+    detail:
+      "Express 5 + PostgreSQL/Redis APIs, 10+ schemas, AWS S3/SendGrid/WhatsApp, Next.js 15 (-40% load time).",
   },
   {
+    role: "Instructor & Content Writer",
+    org: "HackerRank Campus Club",
+    period: "Feb 2024 – Dec 2025",
+    detail:
+      "Mentored 50+ students in Java & problem solving; authored 5+ OOP workshops.",
+  },
+];
+
+const education = [
+  {
     title: "B.Sc. in Data Science",
-    meta: "Alexandria University · 2022–2026",
+    org: "Alexandria University",
+    period: "2022 – 2026",
     detail: "CGPA 3.6/4.0 · Graduation Project: SkillFlow.",
   },
   {
-    title: "HackerRank Campus Club",
-    meta: "Instructor · 2024–2025",
-    detail: "Mentored 50+ students in Java & OOP workshops.",
+    title: ".NET Web Trainee",
+    org: "Digital Egypt Pioneers Initiative (DEPI)",
+    period: "Apr – Oct 2024",
+    detail: "ASP.NET Core MVC, Web API, Entity Framework Core & SQL Server.",
+  },
+];
+
+const skillGroups = [
+  {
+    label: "Languages",
+    items: ["TypeScript", "JavaScript", "C#", "SQL", "Python", "Java"],
   },
   {
-    title: ".NET Web Trainee",
-    meta: "DEPI · 2024",
-    detail: "ASP.NET Core MVC, Web API & SQL Server.",
+    label: "Frontend",
+    items: ["React", "Next.js", "TanStack Query", "Tailwind CSS", "shadcn/ui"],
+  },
+  {
+    label: "Backend & Data",
+    items: [
+      "Node.js",
+      "NestJS",
+      "Express.js",
+      "ASP.NET Core",
+      "GraphQL",
+      "tRPC",
+      "PostgreSQL",
+      "Drizzle",
+      "Prisma",
+      "Redis",
+    ],
+  },
+  {
+    label: "Auth & Infra",
+    items: ["Better Auth", "JWT", "AWS S3", "BullMQ", "Docker", "Git", "Vercel"],
   },
 ];
 
 export function About() {
   return (
-    <section
-      id="about"
-      className="py-20 md:py-28 relative bg-background border-b border-border/60"
-    >
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* Left 7 cols */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45 }}
-            className="lg:col-span-7"
-          >
-            <div className="inline-flex items-center rounded-full border border-foam/30 bg-foam/10 px-3.5 py-1 mb-5 text-xs font-medium text-foam">
-              About Me
-            </div>
+    <section id="about" className="py-10 md:py-14 border-b border-border/60">
+      <div className="max-w-5xl mx-auto px-6 space-y-9">
+        {/* Brief About */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.35 }}
+        >
+          <h2 className="font-mono text-xs uppercase tracking-widest text-accent mb-2">
+            About
+          </h2>
+          <p className="text-sm sm:text-base text-foreground/90 leading-relaxed max-w-3xl">
+            Full-stack engineer focused on type-safe APIs, PostgreSQL data
+            modeling, and responsive React/Next.js interfaces. Solved 200+
+            algorithmic challenges on Codeforces &amp; LeetCode.
+          </p>
+        </motion.div>
 
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight uppercase mb-6">
-              Everything About{" "}
-              <span className="font-editorial font-normal capitalize text-foam">
-                Mahmoud
-              </span>
-            </h2>
-
-            <div className="space-y-4 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl mb-8">
-              <p>
-                Hi, I&apos;m{" "}
-                <span className="text-foreground font-semibold">
-                  Mahmoud Ahmed
-                </span>
-                —a Full-Stack Developer and Data Science graduate building
-                reliable web applications with{" "}
-                <span className="text-foam font-medium">
-                  React, Next.js, Node.js, NestJS, and PostgreSQL
-                </span>
-                .
-              </p>
-              <p>
-                From freelance fleet platforms to type-safe monorepos and
-                GraphQL gateways integrating with team services, I focus on
-                clean architecture, database performance, and maintainable user
-                experiences.
-              </p>
-            </div>
-
-            {/* Compact Experience & Education Grid */}
-            <div className="grid sm:grid-cols-2 gap-3 mb-7">
-              {credentials.map((item) => (
-                <div
-                  key={item.title}
-                  className="rounded-xl border border-border bg-card/80 p-4"
-                >
-                  <div className="text-xs font-mono text-foam mb-1">
-                    {item.meta}
+        {/* Experience & Education */}
+        <div className="grid md:grid-cols-2 gap-8">
+          <div>
+            <h3 className="font-mono text-xs uppercase tracking-widest text-accent mb-3 pb-1.5 border-b border-border">
+              Experience
+            </h3>
+            <div className="space-y-3.5">
+              {experience.map((item) => (
+                <div key={item.role} className="space-y-0.5">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h4 className="font-semibold text-sm text-foreground">
+                      {item.role}
+                    </h4>
+                    <span className="font-mono text-[11px] text-muted-foreground shrink-0">
+                      {item.period}
+                    </span>
                   </div>
-                  <div className="text-sm font-bold text-foreground mb-1">
-                    {item.title}
-                  </div>
-                  <div className="text-xs text-muted-foreground leading-relaxed">
+                  <p className="text-xs font-mono text-accent-secondary">
+                    {item.org}
+                  </p>
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                     {item.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h3 className="font-mono text-xs uppercase tracking-widest text-accent mb-3 pb-1.5 border-b border-border">
+              Education
+            </h3>
+            <div className="space-y-3.5">
+              {education.map((item) => (
+                <div key={item.title} className="space-y-0.5">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h4 className="font-semibold text-sm text-foreground">
+                      {item.title}
+                    </h4>
+                    <span className="font-mono text-[11px] text-muted-foreground shrink-0">
+                      {item.period}
+                    </span>
                   </div>
+                  <p className="text-xs font-mono text-accent-secondary">
+                    {item.org}
+                  </p>
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                    {item.detail}
+                  </p>
                 </div>
               ))}
             </div>
+          </div>
+        </div>
 
-            <a
-              href="/Mahmoud_Ahmed_Resume.pdf"
-              download
-              className="inline-flex items-center text-xs font-mono uppercase tracking-widest text-foam hover:underline"
-            >
-              Download Full Resume
-              <ArrowRight className="ml-2 h-3.5 w-3.5" />
-            </a>
-          </motion.div>
-
-          {/* Right 5 cols: Concentric Tech Orbit Diagram */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55 }}
-            className="lg:col-span-5 flex justify-center"
-          >
-            <div className="relative w-75 h-75 sm:w-90 sm:h-90 flex items-center justify-center">
-              {/* Soft inner glow */}
-              <div
-                className="absolute inset-12 rounded-full blur-2xl opacity-25 pointer-events-none"
-                style={{
-                  background:
-                    "radial-gradient(circle, var(--foam) 0%, transparent 70%)",
-                }}
-              />
-
-              {/* Concentric rings */}
-              <div className="absolute inset-0 rounded-full border border-border/60" />
-              <div className="absolute inset-8 rounded-full border border-border/70" />
-              <div className="absolute inset-16 rounded-full border border-border/80" />
-              <div className="absolute inset-24 rounded-full border border-foam/30" />
-
-              {/* Center Node */}
-              <div className="relative z-10 w-16 h-16 rounded-2xl border border-foam/40 bg-card shadow-lg flex items-center justify-center font-mono text-lg font-bold text-foreground">
-                &lt;/&gt;
+        {/* Skills */}
+        <div>
+          <h3 className="font-mono text-xs uppercase tracking-widest text-accent mb-3.5 pb-1.5 border-b border-border">
+            Skills
+          </h3>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {skillGroups.map((group) => (
+              <div key={group.label}>
+                <h4 className="font-mono text-[11px] text-muted-foreground mb-2">
+                  {group.label}
+                </h4>
+                <div className="flex flex-wrap gap-1.5">
+                  {group.items.map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-2 py-0.5 rounded border border-border bg-card text-[11px] font-mono text-foreground"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
               </div>
-
-              {/* Floating Stack Tiles */}
-              {orbitNodes.map((node) => (
-                <div
-                  key={node.label}
-                  className={`absolute ${node.pos} z-10 px-3 py-2 rounded-xl border border-border bg-card/95 backdrop-blur-sm shadow-md font-mono text-xs font-semibold text-foreground hover:border-foam/60 transition-colors`}
-                >
-                  {node.label}
-                </div>
-              ))}
-            </div>
-          </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

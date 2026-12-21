@@ -5,6 +5,8 @@ export type Project = {
   role: string;
   timeframe: string;
   description: string;
+  problem: string;
+  services: string[];
   summaryLine: string;
   architectureFlow: string[];
   bullets: string[];
@@ -25,11 +27,19 @@ export const projects: Project[] = [
   {
     slug: "skillflow",
     title: "SkillFlow",
-    tag: "Full-Stack · GraphQL & React Flow",
-    role: "Full-Stack Developer (Graduation Project)",
+    tag: "Full-Stack · Graduation Project",
+    role: "Full-Stack Developer",
     timeframe: "Jan 2026 – Jun 2026",
     description:
-      "Full-stack web app and GraphQL gateway powering an interactive learning roadmap platform built alongside the team's RAG service.",
+      "Interactive learning platform that generates DAG-structured roadmaps, tracks user progress, and adapts paths with diagnostic quizzes and remedial nodes.",
+    problem:
+      "Static curricula don't adapt when learners miss prerequisite concepts, leaving gaps in understanding.",
+    services: [
+      "Vite / React Flow Web Client",
+      "NestJS GraphQL Gateway (Fastify + Mercurius)",
+      "Team Python FastAPI RAG Service",
+      "PostgreSQL + Drizzle ORM + Better Auth",
+    ],
     summaryLine: "React, Vite, React Flow, NestJS, GraphQL, Drizzle, PostgreSQL.",
     architectureFlow: [
       "React Flow UI",
@@ -48,14 +58,18 @@ export const projects: Project[] = [
     year: "2026",
     featured: true,
     stack: [
+      "TypeScript",
       "React",
       "Vite",
       "React Flow",
       "NestJS",
+      "Fastify",
       "GraphQL",
+      "Mercurius",
       "Drizzle ORM",
       "PostgreSQL",
       "Better Auth",
+      "Turborepo",
     ],
     caseStudy: {
       challenge:
@@ -76,7 +90,16 @@ export const projects: Project[] = [
     role: "Full-Stack Developer",
     timeframe: "Apr 2026 – Jun 2026",
     description:
-      "Full-stack graph visualization monorepo combining Next.js, NestJS GraphQL, Redis/BullMQ queues, and Python compute workers.",
+      "Full-stack graph visualization and network analysis platform where users upload CSV/JSON datasets, compute graph metrics, and explore 2D WebGL networks.",
+    problem:
+      "Running heavy graph-theoretic computations directly inside a web server blocks request threads and stalls real-time UI rendering.",
+    services: [
+      "Next.js WebGL Client (React Force Graph)",
+      "NestJS GraphQL API (Fastify + Mercurius)",
+      "Redis + BullMQ Job Queue",
+      "Python Compute Worker (NetworkX, NumPy, SciPy)",
+      "PostgreSQL (Prisma) + AWS S3",
+    ],
     summaryLine: "Next.js, NestJS, GraphQL, Prisma, BullMQ, Redis, AWS S3.",
     architectureFlow: [
       "Next.js + WebGL",
@@ -95,15 +118,27 @@ export const projects: Project[] = [
     year: "2026",
     featured: true,
     stack: [
+      "TypeScript",
       "Next.js",
+      "React Force Graph",
+      "TanStack Query",
+      "Apollo Client",
       "NestJS",
+      "Fastify",
       "GraphQL",
+      "Mercurius",
       "Prisma",
       "PostgreSQL",
       "Redis",
       "BullMQ",
       "AWS S3",
+      "Better Auth",
       "Python",
+      "NetworkX",
+      "NumPy",
+      "SciPy",
+      "Tailwind CSS",
+      "Docker",
     ],
     caseStudy: {
       challenge:
@@ -124,7 +159,15 @@ export const projects: Project[] = [
     role: "Full-Stack Developer",
     timeframe: "Feb 2026 – Apr 2026",
     description:
-      "Employee scheduling platform with role-based workflows, availability tracking, and interactive calendar management.",
+      "Workforce scheduling platform enabling managers and employees to coordinate communities, availability windows, shift requests, and approvals.",
+    problem:
+      "Manual shift coordination across teams causes overlapping schedules, stale availability data, and unclear role permissions.",
+    services: [
+      "Next.js App Router + FullCalendar UI",
+      "tRPC 11 + Zod Type-Safe API Layer",
+      "Better Auth Role-Based Access (RBAC)",
+      "PostgreSQL + Drizzle ORM",
+    ],
     summaryLine: "Next.js, tRPC, Drizzle ORM, PostgreSQL, FullCalendar, Better Auth.",
     architectureFlow: [
       "Next.js + FullCalendar",
@@ -143,13 +186,18 @@ export const projects: Project[] = [
     year: "2026",
     featured: true,
     stack: [
+      "TypeScript",
       "Next.js",
+      "React",
       "tRPC",
       "TanStack Query",
+      "Zod",
       "Drizzle ORM",
       "PostgreSQL",
       "Better Auth",
       "FullCalendar",
+      "Radix UI",
+      "Tailwind CSS",
     ],
     caseStudy: {
       challenge:
@@ -170,7 +218,16 @@ export const projects: Project[] = [
     role: "Software Developer (Freelance)",
     timeframe: "Apr 2025 – Aug 2025",
     description:
-      "Production vehicle management platform with Redis-cached Express 5 APIs, automated email/WhatsApp alerts, and S3 storage.",
+      "Multi-language fleet operations platform for tracking vehicles, user roles, compliance documents, and automated expiry notifications.",
+    problem:
+      "Managing fleet compliance, documents, and maintenance in spreadsheets leads to missed deadlines and slow operational lookups.",
+    services: [
+      "Next.js 15 / React 19 Multi-Language Web App",
+      "Express.js 5 REST API + Redis Cache",
+      "BullMQ Background Worker",
+      "AWS S3 + SendGrid + Wasender (WhatsApp)",
+      "PostgreSQL + Drizzle ORM + Better Auth",
+    ],
     summaryLine: "Next.js 15, Express.js 5, Drizzle ORM, PostgreSQL, Redis, AWS S3.",
     architectureFlow: [
       "Next.js 15 Client",
@@ -189,13 +246,22 @@ export const projects: Project[] = [
     year: "2025",
     featured: false,
     stack: [
+      "TypeScript",
       "Next.js 15",
+      "React 19",
       "Express.js 5",
-      "Drizzle ORM",
       "PostgreSQL",
+      "Drizzle ORM",
       "Redis",
+      "BullMQ",
       "AWS S3",
       "SendGrid",
+      "Wasender",
+      "Better Auth",
+      "next-intl",
+      "React Hook Form",
+      "Zod",
+      "Turborepo",
     ],
     caseStudy: {
       challenge:

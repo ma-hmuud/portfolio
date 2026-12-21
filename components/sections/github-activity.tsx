@@ -52,40 +52,47 @@ export async function GithubActivity() {
   const data = await getContributions("ma-hmuud");
 
   return (
-    <section
-      id="github"
-      className="py-20 relative bg-background border-b border-border/60"
-    >
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="text-center mb-10">
-          <div className="inline-flex items-center rounded-full border border-foam/30 bg-foam/10 px-3.5 py-1 mb-4 text-xs font-medium text-foam">
-            Open Source
+    <section id="github" className="py-10 md:py-14">
+      <div className="max-w-5xl mx-auto px-6">
+        <div className="flex items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 className="font-mono text-xs uppercase tracking-widest text-accent mb-1">
+              GitHub
+            </h2>
+            <p className="text-xl sm:text-2xl font-bold tracking-tight">
+              Contributions
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight uppercase">
-            GitHub Activity
-          </h2>
+          <a
+            href="https://github.com/ma-hmuud"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center font-mono text-xs text-muted-foreground hover:text-accent transition-colors"
+          >
+            @ma-hmuud
+            <ArrowUpRight className="ml-1 w-3.5 h-3.5" />
+          </a>
         </div>
 
-        <div className="bento-card rounded-2xl p-6 sm:p-10 overflow-x-auto flex justify-center">
+        <div className="rounded-xl border border-border bg-card p-6 sm:p-8 overflow-x-auto flex justify-center">
           {!data?.contributionsCollection?.contributionCalendar ? (
-            <div className="text-center py-8 px-4 max-w-md">
-              <p className="text-sm text-muted-foreground mb-5">
-                Explore repositories, full-stack monorepos, and daily commits on
-                GitHub.
+            <div className="text-center py-6 px-4 max-w-md">
+              <p className="text-sm text-muted-foreground mb-4">
+                View repositories and recent commit activity on GitHub.
               </p>
               <Button
                 asChild
                 variant="outline"
-                className="rounded-full border-border bg-background hover:bg-muted text-xs font-semibold"
+                size="sm"
+                className="rounded-md border-border bg-background hover:bg-muted text-xs"
               >
                 <a
                   href="https://github.com/ma-hmuud"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <Github className="mr-2 h-4 w-4" />
+                  <Github className="mr-2 h-3.5 w-3.5" />
                   github.com/ma-hmuud
-                  <ArrowUpRight className="ml-1.5 h-3.5 w-3.5" />
                 </a>
               </Button>
             </div>
