@@ -50,39 +50,39 @@
 }
 
 .dark {
-  /* Rosé Pine */
-  --background: #191724;
+  /* Deep Rosé Pine */
+  --background: #0d0c13;
   --foreground: #e0def4;
-  --muted: #26233a;
+  --muted: #1b1826;
   --muted-foreground: #908caa;
-  --border: #403d52;
+  --border: #2c283d;
 
-  --popover: #1f1d2e;
+  --popover: #14121d;
   --popover-foreground: #e0def4;
 
   --accent: #ebbcba; /* Rose */
   --accent-secondary: #c4a7e7; /* Iris */
-  --accent-foreground: #191724;
+  --accent-foreground: #0d0c13;
 
   --pine: #31748f;
   --foam: #9ccfd8;
   --gold: #f6c177;
 
-  --card: #1f1d2e;
+  --card: #14121d;
   --card-foreground: #e0def4;
 
   --primary: #e0def4;
-  --primary-foreground: #191724;
-  --secondary: #26233a;
+  --primary-foreground: #0d0c13;
+  --secondary: #1b1826;
   --secondary-foreground: #e0def4;
 
   --destructive: #eb6f92;
-  --input: #26233a;
+  --input: #1b1826;
   --ring: #ebbcba;
 
-  /* GitHub Heatmap (Rosé Pine) */
-  --heat-0: #26233a;
-  --heat-1: #403d52;
+  /* GitHub Heatmap (Deep Rosé Pine) */
+  --heat-0: #1b1826;
+  --heat-1: #2c283d;
   --heat-2: #31748f;
   --heat-3: #9ccfd8;
   --heat-4: #ebbcba;

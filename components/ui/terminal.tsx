@@ -270,9 +270,9 @@ export function Terminal() {
   };
 
   return (
-    <div className="border border-[#403d52] rounded-xl bg-[#191724] font-mono text-xs sm:text-sm flex flex-col h-[62vh] sm:h-[460px] relative w-full overflow-hidden shadow-2xl">
+    <div className="border border-[#2c283d] rounded-xl bg-[#0d0c13] font-mono text-xs sm:text-sm flex flex-col h-[62vh] sm:h-[460px] relative w-full overflow-hidden shadow-2xl">
       {/* Title Bar */}
-      <div className="flex items-center justify-between px-4 py-3 bg-[#1f1d2e] border-b border-[#403d52]">
+      <div className="flex items-center justify-between px-4 py-3 bg-[#14121d] border-b border-[#2c283d]">
         <div className="flex items-center gap-3">
           <div className="flex gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-[#eb6f92]" />
@@ -291,7 +291,7 @@ export function Terminal() {
                 key={quickCmd}
                 type="button"
                 onClick={() => runCommand(quickCmd)}
-                className="px-2.5 py-0.5 rounded-full text-[11px] border border-[#403d52] bg-[#191724] text-[#908caa] hover:text-[#ebbcba] hover:border-[#ebbcba]/50 transition-colors cursor-pointer"
+                className="px-2.5 py-0.5 rounded-full text-[11px] border border-[#2c283d] bg-[#0d0c13] text-[#908caa] hover:text-[#ebbcba] hover:border-[#ebbcba]/50 transition-colors cursor-pointer"
               >
                 {quickCmd}
               </button>
