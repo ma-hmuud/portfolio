@@ -31,8 +31,7 @@ export function GithubCalendar({ calendar }: { calendar: CalendarData }) {
     if (contributionCount > 25) return "var(--heat-4)";
     if (contributionCount > 15) return "var(--heat-3)";
     if (contributionCount > 7) return "var(--heat-2)";
-    if (contributionCount > 0) return "var(--heat-1)";
-    return `var(--heat-${contributionCount})`;
+    return "var(--heat-1)";
   }
 
   return (

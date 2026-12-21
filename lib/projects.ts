@@ -7,14 +7,12 @@ export type Project = {
   description: string;
   problem: string;
   services: string[];
-  summaryLine: string;
   architectureFlow: string[];
   bullets: string[];
   github: string;
   live: string;
   image: string;
   year: string;
-  featured: boolean;
   stack: string[];
   caseStudy: {
     challenge: string;
@@ -40,7 +38,6 @@ export const projects: Project[] = [
       "Team Python FastAPI RAG Service",
       "PostgreSQL + Drizzle ORM + Better Auth",
     ],
-    summaryLine: "React, Vite, React Flow, NestJS, GraphQL, Drizzle, PostgreSQL.",
     architectureFlow: [
       "React Flow UI",
       "NestJS GraphQL Gateway",
@@ -56,7 +53,6 @@ export const projects: Project[] = [
     live: "https://skillflow-web-nu.vercel.app",
     image: "/projects/skillflow.png",
     year: "2026",
-    featured: true,
     stack: [
       "TypeScript",
       "React",
@@ -100,7 +96,6 @@ export const projects: Project[] = [
       "Python Compute Worker (NetworkX, NumPy, SciPy)",
       "PostgreSQL (Prisma) + AWS S3",
     ],
-    summaryLine: "Next.js, NestJS, GraphQL, Prisma, BullMQ, Redis, AWS S3.",
     architectureFlow: [
       "Next.js + WebGL",
       "NestJS GraphQL",
@@ -116,7 +111,6 @@ export const projects: Project[] = [
     live: "https://graphora-visualizer.vercel.app",
     image: "/projects/graphora.png",
     year: "2026",
-    featured: true,
     stack: [
       "TypeScript",
       "Next.js",
@@ -168,7 +162,6 @@ export const projects: Project[] = [
       "Better Auth Role-Based Access (RBAC)",
       "PostgreSQL + Drizzle ORM",
     ],
-    summaryLine: "Next.js, tRPC, Drizzle ORM, PostgreSQL, FullCalendar, Better Auth.",
     architectureFlow: [
       "Next.js + FullCalendar",
       "tRPC + Zod",
@@ -184,7 +177,6 @@ export const projects: Project[] = [
     live: "https://swiftshift-scheduler.vercel.app/",
     image: "/projects/swiftshift.png",
     year: "2026",
-    featured: true,
     stack: [
       "TypeScript",
       "Next.js",
@@ -228,7 +220,6 @@ export const projects: Project[] = [
       "AWS S3 + SendGrid + Wasender (WhatsApp)",
       "PostgreSQL + Drizzle ORM + Better Auth",
     ],
-    summaryLine: "Next.js 15, Express.js 5, Drizzle ORM, PostgreSQL, Redis, AWS S3.",
     architectureFlow: [
       "Next.js 15 Client",
       "Express 5 + Redis",
@@ -244,7 +235,6 @@ export const projects: Project[] = [
     live: "https://shafei.vercel.app/",
     image: "/projects/shafei.webp",
     year: "2025",
-    featured: false,
     stack: [
       "TypeScript",
       "Next.js 15",
