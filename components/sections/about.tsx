@@ -60,7 +60,15 @@ const skillGroups = [
   },
   {
     label: "Auth & Infra",
-    items: ["Better Auth", "JWT", "AWS S3", "BullMQ", "Docker", "Git", "Vercel"],
+    items: [
+      "Better Auth",
+      "JWT",
+      "AWS S3",
+      "BullMQ",
+      "Docker",
+      "Git",
+      "Vercel",
+    ],
   },
 ];
 
@@ -86,7 +94,13 @@ export function About() {
         </motion.div>
 
         {/* Experience & Education */}
-        <div className="grid md:grid-cols-2 gap-8">
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.35 }}
+          className="grid md:grid-cols-2 gap-8"
+        >
           <div>
             <h3 className="font-mono text-xs uppercase tracking-widest text-accent mb-3 pb-1.5 border-b border-border">
               Experience
@@ -138,10 +152,15 @@ export function About() {
               ))}
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Skills */}
-        <div>
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.35 }}
+        >
           <h3 className="font-mono text-xs uppercase tracking-widest text-accent mb-3.5 pb-1.5 border-b border-border">
             Skills
           </h3>
@@ -164,7 +183,7 @@ export function About() {
               </div>
             ))}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

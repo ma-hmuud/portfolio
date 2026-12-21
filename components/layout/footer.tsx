@@ -1,11 +1,20 @@
+"use client";
+
 import { Github, Linkedin, Mail } from "lucide-react";
+import { motion } from "motion/react";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
     <footer className="py-6 border-t border-border/70">
-      <div className="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.35 }}
+        className="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground"
+      >
         <p>
           &copy; {currentYear} Mahmoud Ahmed ·{" "}
           <a
@@ -43,7 +52,7 @@ export function Footer() {
             <Mail size={16} />
           </a>
         </div>
-      </div>
+      </motion.div>
     </footer>
   );
 }

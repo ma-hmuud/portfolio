@@ -6,6 +6,7 @@ import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { TerminalModal } from "@/components/ui/terminal-modal";
 import { Button } from "@/components/ui/button";
+import { motion } from "motion/react";
 
 const navItems = [
   { href: "/#about", label: "About" },
@@ -19,7 +20,13 @@ export function Navbar() {
 
   return (
     <header className="fixed top-0 w-full z-40 bg-background/85 backdrop-blur-md border-b border-border/70">
-      <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.35 }}
+        className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between"
+      >
         <Link
           href="/"
           className="font-mono font-bold text-sm tracking-tight hover:text-accent transition-colors"
@@ -50,13 +57,23 @@ export function Navbar() {
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            {mobileOpen ? (
+              <X className="h-4 w-4" />
+            ) : (
+              <Menu className="h-4 w-4" />
+            )}
           </Button>
         </div>
-      </div>
+      </motion.div>
 
       {mobileOpen && (
-        <div className="md:hidden border-t border-border bg-card px-6 py-3 space-y-1">
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.35 }}
+          className="md:hidden border-t border-border bg-card px-6 py-3 space-y-1"
+        >
           {navItems.map((item) => (
             <Link
               key={item.href}
@@ -67,7 +84,7 @@ export function Navbar() {
               {item.label}
             </Link>
           ))}
-        </div>
+        </motion.div>
       )}
     </header>
   );

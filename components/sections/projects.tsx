@@ -8,11 +8,14 @@ import { projects } from "@/lib/projects";
 
 export function Projects() {
   return (
-    <section
-      id="projects"
-      className="py-10 md:py-14 border-b border-border/60"
-    >
-      <div className="max-w-5xl mx-auto px-6">
+    <section id="projects" className="py-10 md:py-14 border-b border-border/60">
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.35 }}
+        className="max-w-5xl mx-auto px-6"
+      >
         <div className="mb-7">
           <h2 className="font-mono text-xs uppercase tracking-widest text-accent mb-1.5">
             Projects
@@ -112,7 +115,7 @@ export function Projects() {
             </motion.article>
           ))}
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

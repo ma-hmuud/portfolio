@@ -13,7 +13,13 @@ import type { Project } from "@/lib/projects";
 
 export function ProjectClient({ project }: { project: Project }) {
   return (
-    <div className="min-h-screen text-foreground font-sans selection:bg-accent selection:text-accent-foreground">
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.35 }}
+      className="min-h-screen text-foreground font-sans selection:bg-accent selection:text-accent-foreground"
+    >
       {/* Top Bar */}
       <nav className="fixed top-0 w-full z-40 border-b border-border/70 bg-background/85 backdrop-blur-md">
         <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
@@ -264,6 +270,6 @@ export function ProjectClient({ project }: { project: Project }) {
           </div>
         </article>
       </main>
-    </div>
+    </motion.div>
   );
 }
